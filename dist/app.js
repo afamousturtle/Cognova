@@ -25,6 +25,11 @@ const accountViews = {'#account':'overview', '#learn':'overview', '#marketplace'
 const accountLink = document.querySelector('.account-link');
 const pages = {overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
 const tabLinks = [...document.querySelectorAll('.subnav [data-tab]')];
+const skillFields = [...document.querySelectorAll('#skillpacks a.field')];
+// Use the layout edge so hover and reveal animations do not shift the return position.
+function fieldViewportTop(field) {
+  return field.offsetParent.getBoundingClientRect().top + field.offsetTop;
+}
 let currentPage = null;
 function openPage(name) {
   const account = name === 'account';
@@ -46,6 +51,10 @@ function syncPage() {
     const sidebarBack = document.querySelector('.acct-side-foot a');
     sidebarBack.href = studioRoute ? '#studio-locations' : '#home';
     sidebarBack.textContent = studioRoute ? '← Back to Studio map' : '← Back to Cognova';
+    if (accountViews[hash] === 'packs' && history.state?.fromSkillPacks) {
+      sidebarBack.href = '#skillpacks';
+      sidebarBack.textContent = '← Back to SkillPacks';
+    }
     document.getElementById('studio-map-back').hidden = !studioRoute;
     const view = studioRoute ? 'sessions' : accountViews[hash];
     if (view) document.querySelector(`.acct-nav [data-view="${view}"]`)?.click();
@@ -58,6 +67,15 @@ function syncPage() {
   const container = target && target.closest('[data-page]');
   const name = container ? container.dataset.page : 'overview';
   const changed = openPage(name);
+  const savedField = history.state?.skillField;
+  if (changed && hash === '#skillpacks' && savedField) {
+    const field = skillFields[savedField.index];
+    if (field) {
+      field.focus({preventScroll:true});
+      window.scrollBy({top:fieldViewportTop(field) - savedField.top, behavior:'instant'});
+      return;
+    }
+  }
   if (hash === '#ecosystem' && history.state?.productCard) {
     const card = document.getElementById(history.state.productCard)?.closest('a.product');
     if (card) {
@@ -84,7 +102,16 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const dest = link.getAttribute('href');
-  if (link.closest('#atlas-cities')) {
+  if (dest === '#store' && skillFields.includes(link)) {
+    event.preventDefault();
+    const skillField = {index:skillFields.indexOf(link), top:fieldViewportTop(link)};
+    history.replaceState({...history.state, skillField}, '', '#skillpacks');
+    history.pushState({fromSkillPacks:true}, '', dest);
+    syncPage();
+  } else if (dest === '#skillpacks' && history.state?.fromSkillPacks) {
+    event.preventDefault();
+    history.back();
+  } else if (link.closest('#atlas-cities')) {
     event.preventDefault();
     const city = dest.slice('#book/'.length);
     // The visitor may have scrolled here from any section of Overview.
