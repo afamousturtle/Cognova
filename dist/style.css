@@ -652,16 +652,13 @@ body.on-account .subnav{display:none}
 
 /* The two routes share fixed junctions in the mark and in its moving study. */
 .brand-motion{position:absolute;inset:4% 1.5% 4% 47%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
-.pathway-field{display:block;width:100%;max-height:76%;overflow:visible;mask-image:radial-gradient(ellipse 76% 76% at 50% 50%,black 46%,transparent 79%)}
-.pathway-periphery{stroke:#9d9ad5;opacity:.47}
-.pathway-body{opacity:.18;transition:opacity .9s}
-.pathway-strong,.pathway-weak{opacity:.77;transition:opacity 1s}
+.pathway-field{display:block;width:100%;max-height:88%}
+.pathway-strong,.pathway-weak{opacity:.88;transition:opacity 1s}
 .brand-motion[data-stage="synthesize"] .pathway-strong,.brand-motion[data-stage="write"] .pathway-strong{opacity:1}
-.brand-motion[data-stage="synthesize"] .pathway-weak{opacity:.54}
-.brand-motion[data-stage="write"] .pathway-weak{opacity:.34}
-.brand-motion[data-stage="write"] .pathway-body{opacity:.35}
-.pathway-strong path{transition:stroke-width 1.2s}
-.brand-motion[data-stage="write"] .pathway-strong path{stroke-width:.46}
+.brand-motion[data-stage="synthesize"] .pathway-weak{opacity:.81}
+.brand-motion[data-stage="write"] .pathway-weak{opacity:.72}
+.pathway-strong path:nth-child(4n+1){transition:stroke-width 1.2s}
+.brand-motion[data-stage="write"] .pathway-strong path:nth-child(4n+1){stroke-width:.19}
 .pathway-pulse{stroke-dasharray:.085 1;stroke-dashoffset:.12;opacity:0}
 @keyframes pathway-transmit{from{stroke-dashoffset:.12}to{stroke-dashoffset:-1}}
 @media(prefers-reduced-motion:no-preference){
@@ -671,12 +668,6 @@ body.on-account .subnav{display:none}
   .pathway-visible[data-stage="write"] .pathway-pulse path{animation:pathway-transmit 2s ease-out 1 both}
   @keyframes pathway-synthesis{from{stroke-dashoffset:-1}to{stroke-dashoffset:.12}}
 }
-.brand-motion figcaption{width:min(100%,38ch);text-align:center;margin-top:-.4rem}
-.pathway-steps{display:inline-flex;align-items:center;gap:14px}
-.pathway-steps button{border:0;background:transparent;color:#a7a5bc;padding:5px 0;font:inherit;font-size:13px;line-height:1.3;border-bottom:1px solid transparent}
-.pathway-steps button[aria-pressed="true"]{color:#e2e2ff;border-color:#9abff1}
-.pathway-steps button:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
-.brand-motion figcaption p{color:#acaec3;font-size:13px;line-height:1.45;min-height:2.9em;margin:9px 0 0}
 @media(max-width:650px){.brand-motion{position:relative;inset:auto;width:100%;margin:18px auto 0}.pathway-field{max-height:300px}}
 
 /* Public pages share the brand’s white reading surface. */

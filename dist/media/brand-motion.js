@@ -5,14 +5,11 @@
 
   // Each station holds its centre and the width of its fibre bundle. The same
   // stations are present in every stage; only their visual weights change.
-  const stronger = [[8,100,1.4],[15,89,4.8],[24,73,5],[33,58,6],[43,44,6],[58,36,6],[72,29,5],[82,13,4.5],[88,1,1.5]];
-  const weaker = [[-3,22,1.4],[10,30,4.3],[21,36,4],[31,47,4],[34,57,5],[46,58,4],[60,51,4],[71,49,4],[82,58,4],[92,68,4.1],[103,76,1.4]];
-  const periphery = [
-    [[-50,-13,26],[-22,13,19],[-6,26,10],[10,30,2]],
-    [[-36,122,30],[-6,103,17],[8,98,8],[16,87,2]],
-    [[140,-20,30],[104,-8,15],[89,2,9],[82,13,2]],
-    [[150,103,36],[124,87,20],[103,73,9],[92,68,2]]
-  ];
+  const stronger = [[7,98,6.5],[18,83,7.9],[26,70,5.8],[32,57,5],[38,44,5.7],[49,35,5.7],[64,31,6.4],[75,25,6.6],[81,14,7],[89,1,6]];
+  const weaker = [[0,23,7],[11,31,7.8],[23,36,5.5],[30,43,4.9],[33,54,4.4],[40,62,5.8],[53,59,5.2],[64,53,5.1],[75,54,5.3],[85,62,6.3],[94,69,7.2],[102,74,6]];
+
+  // The right-hand turn closes the eye and shares the two outgoing branches.
+  const junction = [[88,3,1.8],[82,13,3.4],[77,24,4],[73,34,4.2],[72.4,42,4.3],[75,51,4.1],[81,58,3.3],[88,64,2.8],[96,70,1.9]];
 
   function curve(points) {
     const number = v => v.toFixed(2);
@@ -27,23 +24,24 @@
     return commands.join(' ');
   }
 
-  function bundle(group, stations, count, seed, peripheral = false) {
+  function bundle(group, stations, count, seed) {
     for (let i = 0; i < count; i++) {
       const lane = i / (count - 1) * 2 - 1;
       const points = stations.map(([x,y,r], j) => {
         const prev = stations[Math.max(0,j-1)], next = stations[Math.min(stations.length-1,j+1)];
         const dx = next[0]-prev[0], dy = next[1]-prev[1];
         const len = Math.hypot(dx,dy);
-        const twist = Math.sin(j*1.16 + lane*2.4 + seed) * .24;
-        const offset = r * (lane + twist + .085*Math.sin(i*1.8 + j*.7));
+        // Keep adjacent fibres in order as they turn through the junction.
+        const bend = .09 * (1 - lane * lane) * Math.sin(.8 * j + 1.3 * lane + seed);
+        const offset = r * (lane + bend);
         return [x - dy/len*offset, y + dx/len*offset];
       });
       const path = document.createElementNS(ns, 'path');
       path.setAttribute('d', curve(points));
-      path.setAttribute('stroke-width', peripheral ? (.09 + (i%4)*.025) : (.14 + (i%5)*.048));
-      path.setAttribute('opacity', (peripheral ? .19+(i%7)*.065 : .40+(i%6)*.105).toFixed(2));
+      path.setAttribute('stroke-width', (.12 + (i % 4) * .018).toFixed(3));
+      path.setAttribute('opacity', (.73 + (i % 5) * .065).toFixed(2));
       group.append(path);
-      if (!peripheral && i % 10 === 3) {
+      if (i % 9 === 3) {
         const signal = path.cloneNode(false);
         signal.setAttribute('pathLength','1');
         signal.setAttribute('opacity','.83');
@@ -51,43 +49,28 @@
       }
     }
   }
-  const outer = svg.querySelector('.pathway-periphery');
-  periphery.forEach((stations,i) => bundle(outer, stations, 29, i*.72, true));
-  bundle(svg.querySelector('.pathway-weak'), weaker, 39, .4);
-  bundle(svg.querySelector('.pathway-strong'), stronger, 53, 1.2);
+  bundle(svg.querySelector('.pathway-weak'), weaker, 27, .4);
+  bundle(svg.querySelector('.pathway-weak'), junction, 16, .9);
+  bundle(svg.querySelector('.pathway-strong'), stronger, 31, 1.2);
 
   const stages = ['read','synthesize','write'];
-  const captions = [
-    'Sync reads the strength of your existing connections.',
-    'Core calculates which connections your SkillPack needs to change.',
-    'Sync strengthens or weakens those connections.'
-  ];
-  const buttons = [...figure.querySelectorAll('[data-pathway-stage]')];
-  const caption = figure.querySelector('figcaption p');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let stage = 0, timer, visible = false, manual = false;
+  let stage = 0, timer, visible = false;
 
   function show(index) {
     stage = index;
     figure.dataset.stage = stages[index];
-    buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
-    caption.textContent = captions[index];
   }
   function sync() {
     clearTimeout(timer);
     const playing = visible && !document.hidden && !reduced.matches;
     figure.classList.toggle('pathway-visible', playing);
-    if (playing && !manual && stage < stages.length - 1) {
+    if (playing && stage < stages.length - 1) {
       timer = setTimeout(() => { show(stage + 1); sync(); }, 3000);
     }
   }
-  buttons.forEach((button,i) => button.addEventListener('click', () => {
-    manual = true;
-    show(i);
-    sync();
-  }));
   function motionPreference() {
-    if (reduced.matches && !manual) show(2);
+    if (reduced.matches) show(2);
     sync();
   }
   new IntersectionObserver(([entry]) => {
