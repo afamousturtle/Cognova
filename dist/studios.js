@@ -1,0 +1,32 @@
+window.COGNOVA_STUDIOS = [
+  {"id": "singapore", "city": "Singapore", "country": "Singapore", "district": "one-north", "lat": 1.3, "lon": 103.79, "zone": "Asia/Singapore", "scanners": 10, "stations": 6, "aliases": "", "opening": "",
+   "interiors": [
+     {"id":"reception","label":"Reception","alt":"The one-north reception desk and raised Cognova lettering beside a shaded tropical courtyard."},
+     {"id":"waiting","label":"Courtyard lounge","alt":"A view through the waiting lounge towards the glass entrance and courtyard."},
+     {"id":"infusion","label":"Infusion room","alt":"A seated visitor rests one forearm in Prime Dock beside her chair in the private infusion room."},
+     {"id":"suite","label":"Sync suite","alt":"The reclining Sync scanner facing the entry, with a suspended crown beside the courtyard windows."},
+     {"id":"suite-reverse","label":"Sync suite · reverse view","alt":"The scanner suite from behind the Sync chair, showing the support that carries the crown."},
+     {"id":"assessment","label":"Assessment room","alt":"Individual workstations with acoustic partitions for Certified assessments."}
+   ]},
+  {"id": "shanghai", "city": "Shanghai", "country": "China", "district": "West Bund", "lat": 31.18, "lon": 121.46, "zone": "Asia/Shanghai", "scanners": 8, "stations": 4, "aliases": "中国 上海", "opening": ""},
+  {"id": "tokyo", "city": "Tokyo", "country": "Japan", "district": "Kiyosumi-Shirakawa", "lat": 35.68, "lon": 139.8, "zone": "Asia/Tokyo", "scanners": 6, "stations": 4, "aliases": "東京", "opening": ""},
+  {"id": "sydney", "city": "Sydney", "country": "Australia", "district": "Surry Hills", "lat": -33.89, "lon": 151.21, "zone": "Australia/Sydney", "scanners": 6, "stations": 3, "aliases": "", "opening": ""},
+  {"id": "dubai", "city": "Dubai", "country": "United Arab Emirates", "district": "Al Quoz", "lat": 25.14, "lon": 55.22, "zone": "Asia/Dubai", "scanners": 8, "stations": 4, "aliases": "UAE", "opening": ""},
+  {"id": "london", "city": "London", "country": "United Kingdom", "district": "King’s Cross", "lat": 51.54, "lon": -0.12, "zone": "Europe/London", "scanners": 8, "stations": 5, "aliases": "UK", "opening": ""},
+  {"id": "new-york", "city": "New York", "country": "United States", "district": "Long Island City", "lat": 40.75, "lon": -73.95, "zone": "America/New_York", "scanners": 8, "stations": 5, "aliases": "USA NYC", "opening": ""},
+  {"id": "san-francisco", "city": "San Francisco", "country": "United States", "district": "Mission Bay", "lat": 37.77, "lon": -122.39, "zone": "America/Los_Angeles", "scanners": 7, "stations": 4, "aliases": "USA", "opening": ""},
+  {"id": "nairobi", "city": "Nairobi", "country": "Kenya", "district": "Westlands", "lat": -1.27, "lon": 36.81, "zone": "Africa/Nairobi", "scanners": 5, "stations": 3, "aliases": "", "opening": ""},
+  {"id": "toronto", "city": "Toronto", "country": "Canada", "district": "Distillery District", "lat": 43.65, "lon": -79.36, "zone": "America/Toronto", "scanners": 6, "stations": 3, "aliases": "", "opening": ""},
+  {"id": "beijing", "city": "Beijing", "country": "China", "district": "Wangjing", "lat": 40, "lon": 116.47, "zone": "Asia/Shanghai", "scanners": 8, "stations": 4, "aliases": "中国 北京", "opening": ""},
+  {"id": "shenzhen", "city": "Shenzhen", "country": "China", "district": "Nanshan", "lat": 22.53, "lon": 113.94, "zone": "Asia/Shanghai", "scanners": 7, "stations": 4, "aliases": "中国 深圳", "opening": ""},
+  {"id": "osaka", "city": "Osaka", "country": "Japan", "district": "Nakanoshima", "lat": 34.69, "lon": 135.49, "zone": "Asia/Tokyo", "scanners": 5, "stations": 3, "aliases": "大阪", "opening": ""},
+  {"id": "melbourne", "city": "Melbourne", "country": "Australia", "district": "Carlton", "lat": -37.8, "lon": 144.97, "zone": "Australia/Melbourne", "scanners": 5, "stations": 3, "aliases": "", "opening": ""},
+  {"id": "bengaluru", "city": "Bengaluru", "country": "India", "district": "Indiranagar", "lat": 12.97, "lon": 77.64, "zone": "Asia/Kolkata", "scanners": 6, "stations": 4, "aliases": "Bangalore", "opening": ""},
+  {"id": "paris", "city": "Paris", "country": "France", "district": "Rive Gauche", "lat": 48.83, "lon": 2.38, "zone": "Europe/Paris", "scanners": 6, "stations": 4, "aliases": "", "opening": ""},
+  {"id": "chengdu", "city": "Chengdu", "country": "China", "district": "Tianfu New Area", "lat": 30.48, "lon": 104.07, "zone": "Asia/Shanghai", "scanners": 6, "stations": 3, "aliases": "中国 成都", "opening": "Autumn 2045"},
+  {"id": "sao-paulo", "city": "São Paulo", "country": "Brazil", "district": "Pinheiros", "lat": -23.56, "lon": -46.68, "zone": "America/Sao_Paulo", "scanners": 5, "stations": 3, "aliases": "Sao Paulo Brasil", "opening": "Early 2046"},
+  {"id": "hangzhou", "city": "Hangzhou", "country": "China", "district": "Binjiang", "lat": 30.2, "lon": 120.18, "zone": "Asia/Shanghai", "scanners": 5, "stations": 3, "aliases": "中国 杭州", "opening": "Late 2045"},
+  {"id": "boston", "city": "Boston", "country": "United States", "district": "Seaport", "lat": 42.35, "lon": -71.04, "zone": "America/New_York", "scanners": 6, "stations": 4, "aliases": "USA", "opening": "Early 2046"},
+  {"id": "manchester", "city": "Manchester", "country": "United Kingdom", "district": "Ancoats", "lat": 53.48, "lon": -2.23, "zone": "Europe/London", "scanners": 4, "stations": 3, "aliases": "UK", "opening": "Spring 2046"},
+  {"id": "berlin", "city": "Berlin", "country": "Germany", "district": "Adlershof", "lat": 52.43, "lon": 13.54, "zone": "Europe/Berlin", "scanners": 6, "stations": 3, "aliases": "", "opening": "Early 2046"}
+];

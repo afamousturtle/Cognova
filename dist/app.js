@@ -19,21 +19,9 @@ tabs.forEach((tab, index) => {
     event.preventDefault(); selectTab(tabs[next]); tabs[next].focus();
   });
 });
-const instrument = document.querySelector('.instrument');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-instrument.addEventListener('pointermove', event => {
-  if (reducedMotion.matches || event.pointerType === 'touch') return;
-  const bounds = instrument.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - .5;
-  const y = (event.clientY - bounds.top) / bounds.height - .5;
-  instrument.style.setProperty('--rx', `${57 + y * 14}deg`);
-  instrument.style.setProperty('--rz', `${-33 + x * 20}deg`);
-});
-instrument.addEventListener('pointerleave', () => {
-  instrument.style.removeProperty('--rx'); instrument.style.removeProperty('--rz');
-});
 
-const accountHashes = ['#account', '#learn', '#marketplace', '#store', '#book'];
+const accountViews = {'#account':'overview', '#learn':'overview', '#marketplace':'packs', '#store':'packs', '#book':'sessions', '#vault':'vault', '#certificates':'certificates'};
 const accountLink = document.querySelector('.account-link');
 const pages = {overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
 const tabLinks = [...document.querySelectorAll('.subnav [data-tab]')];
@@ -52,11 +40,17 @@ function openPage(name) {
 }
 function syncPage() {
   const hash = location.hash;
-  if (accountHashes.includes(hash)) {
+  const studioRoute = hash.match(/^#book\/([a-z0-9-]+)$/);
+  if (studioRoute || Object.hasOwn(accountViews, hash)) {
     openPage('account');
-    const view = {'#account': 'overview', '#learn': 'overview', '#marketplace': 'packs', '#store': 'packs', '#book': 'sessions'}[hash];
+    const sidebarBack = document.querySelector('.acct-side-foot a');
+    sidebarBack.href = studioRoute ? '#studio-locations' : '#home';
+    sidebarBack.textContent = studioRoute ? '← Back to Studio map' : '← Back to Cognova';
+    document.getElementById('studio-map-back').hidden = !studioRoute;
+    const view = studioRoute ? 'sessions' : accountViews[hash];
     if (view) document.querySelector(`.acct-nav [data-view="${view}"]`)?.click();
-    if (hash === '#book') document.querySelector('.book')?.scrollIntoView({behavior: 'instant'});
+    if (studioRoute) document.dispatchEvent(new CustomEvent('studio:open', {detail: studioRoute[1]}));
+    if (studioRoute || hash === '#book') document.querySelector('.book')?.scrollIntoView({behavior: 'instant'});
     else window.scrollTo({top: 0, behavior: 'instant'});
     return;
   }
@@ -64,15 +58,48 @@ function syncPage() {
   const container = target && target.closest('[data-page]');
   const name = container ? container.dataset.page : 'overview';
   const changed = openPage(name);
+  if (hash === '#ecosystem' && history.state?.productCard) {
+    const card = document.getElementById(history.state.productCard)?.closest('a.product');
+    if (card) {
+      selectTab(document.getElementById(card.parentElement.getAttribute('aria-labelledby')));
+      card.focus({preventScroll:true});
+    }
+  }
   const behavior = changed ? 'instant' : 'smooth';
   const pageTop = !target || hash === '#home' || hash === '#overview' || hash === '#technology';
   if (pageTop) window.scrollTo({top: 0, behavior});
   else target.scrollIntoView({behavior});
+  if (hash === '#studio-locations' && history.state?.atlasCity) {
+    const city = document.querySelector('#atlas-cities a[href="#book/' + CSS.escape(history.state.atlasCity) + '"]');
+    city?.focus({preventScroll: true});
+  }
 }
 window.addEventListener('hashchange', syncPage);
+document.getElementById('ecosystem').addEventListener('click', event => {
+  const card = event.target.closest('a.product');
+  if (!card || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  history.replaceState({...history.state, productCard:card.querySelector('h3').id}, '', '#ecosystem');
+});
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (link && link.getAttribute('href') === location.hash) { event.preventDefault(); syncPage(); }
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const dest = link.getAttribute('href');
+  if (link.closest('#atlas-cities')) {
+    event.preventDefault();
+    const city = dest.slice('#book/'.length);
+    // The visitor may have scrolled here from any section of Overview.
+    history.replaceState({...history.state, atlasCity: city}, '', '#studio-locations');
+    history.pushState({fromStudioMap: city}, '', dest);
+    syncPage();
+  } else if (dest === '#studio-locations' && location.hash.startsWith('#book/')) {
+    event.preventDefault();
+    const city = location.hash.slice('#book/'.length);
+    if (history.state?.fromStudioMap === city) history.back();
+    else {
+      history.replaceState({atlasCity: city}, '', dest);
+      syncPage();
+    }
+  } else if (dest === location.hash) { event.preventDefault(); syncPage(); }
 });
 document.addEventListener('DOMContentLoaded', syncPage);
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 61 211 173" fill="none">
+  <title>Learner A’s wiring for the Spanish SkillPack comparison</title>
+  <style>#baseline:target ~ .changes { display: none; }</style>
+  <g id="baseline" stroke-linecap="round">
+    <path stroke="#b8bdcd" stroke-width="1.3" d="M101 89L144 81 M186 103L219 135 M206 175L177 205 M135 213L90 191 M61 160L68 121 M68 121L111 133 M219 135L172 166 M206 175L172 166 M135 213L127 171 M90 191L127 171 M111 133L158 128 M127 171L111 133 M158 128L127 171"/>
+    <path stroke="#9098ac" stroke-width="1.9" d="M68 121L101 89 M219 135L206 175 M90 191L61 160 M101 89L111 133 M144 81L158 128 M61 160L111 133 M158 128L172 166"/>
+    <path stroke="#788297" stroke-width="2.6" d="M144 81L186 103 M177 205L135 213 M186 103L158 128 M177 205L172 166 M172 166L127 171"/>
+  </g>
+  <g class="changes" stroke-linecap="round">
+    <path stroke="#087998" stroke-width="4" d="M68 121L111 133 M111 133L158 128 M158 128L127 171"/>
+    <path stroke="#6650c5" stroke-dasharray="5 5" stroke-width="4" d="M186 103L158 128"/>
+  </g>
+  <g fill="#555c71" stroke="#f4f5f9" stroke-width="1">
+    <circle cx="68" cy="121" r="3.6"/>
+    <circle cx="101" cy="89" r="3.6"/>
+    <circle cx="144" cy="81" r="3.6"/>
+    <circle cx="186" cy="103" r="3.6"/>
+    <circle cx="219" cy="135" r="3.6"/>
+    <circle cx="206" cy="175" r="3.6"/>
+    <circle cx="177" cy="205" r="3.6"/>
+    <circle cx="135" cy="213" r="3.6"/>
+    <circle cx="90" cy="191" r="3.6"/>
+    <circle cx="61" cy="160" r="3.6"/>
+    <circle cx="111" cy="133" r="3.6"/>
+    <circle cx="158" cy="128" r="3.6"/>
+    <circle cx="172" cy="166" r="3.6"/>
+    <circle cx="127" cy="171" r="3.6"/>
+  </g>
+</svg>

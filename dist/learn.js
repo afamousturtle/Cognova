@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const catalog = window.COGNOVA_CATALOG;
 const pack = id => catalog.find(p => p.id === id);
 const dateFormat = (value, opts = {day:'numeric', month:'long', year:'numeric'}) => new Date(value + 'T12:00:00Z').toLocaleDateString('en-GB', {...opts, timeZone:'UTC'});
-const logoSvg = '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>';
+const logoSvg = '<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><use href="#cognova-mark"/></svg>';
 const store = {
   get(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
@@ -16,14 +16,14 @@ const inProgress = 'pack-8';
 
 /* ---------- SkillPack details by category ---------- */
 const categoryInfo = {
-  'Music & Sound':        {price: 2900, hours: 1500, nights: 4, tasks: 36, art: ['#a99bff', '#5b4bff']},
-  'Languages':            {price: 3400, hours: 1100, nights: 4, tasks: 48, art: ['#c8f3ff', '#4aa8ff']},
-  'Technology':           {price: 2600, hours: 700,  nights: 3, tasks: 40, art: ['#3a3f5c', '#06070d']},
-  'Design & Arts':        {price: 2400, hours: 800,  nights: 3, tasks: 32, art: ['#e2dcff', '#7a3cff']},
-  'Science & Research':   {price: 3100, hours: 1200, nights: 4, tasks: 44, art: ['#e3e7f2', '#5f6a8a']},
-  'Business & Enterprise':{price: 2200, hours: 500,  nights: 3, tasks: 30, art: ['#e6e8ef', '#8a90a6']},
-  'Foundation Catalog':   {price: 890,  hours: 300,  nights: 2, tasks: 24, art: ['#eef2ff', '#9fb2ff']},
-  'Craft & Making':       {price: 2100, hours: 900,  nights: 3, tasks: 28, art: ['#d4f3ee', '#2f8f88']}
+  'Music & Sound':        {price: 2900, hours: 1500, nights: 4, tasks: 36},
+  'Languages':            {price: 3400, hours: 1100, nights: 4, tasks: 48},
+  'Technology':           {price: 2600, hours: 700,  nights: 3, tasks: 40},
+  'Design & Arts':        {price: 2400, hours: 800,  nights: 3, tasks: 32},
+  'Science & Research':   {price: 3100, hours: 1200, nights: 4, tasks: 44},
+  'Business & Enterprise':{price: 2200, hours: 500,  nights: 3, tasks: 30},
+  'Foundation Catalog':   {price: 890,  hours: 300,  nights: 2, tasks: 24},
+  'Craft & Making':       {price: 2100, hours: 900,  nights: 3, tasks: 28}
 };
 const hourOverrides = {'pack-7': 2200, 'pack-9': 2200, 'pack-11': 2200, 'pack-13': 600, 'pack-16': 1000};
 const physical = new Set(['pack-1', 'pack-4', 'pack-6', 'pack-12', 'pack-43', 'pack-44', 'pack-45', 'pack-46', 'pack-47', 'pack-48']);
@@ -35,13 +35,13 @@ catalog.forEach((p, i) => {
     price: info.price + (n % 4) * 150,
     hours: hourOverrides[p.id] || info.hours + (n % 3) * 100,
     nights: info.nights, tasks: info.tasks + (n % 3) * 2,
-    art: info.art, physical: physical.has(p.id),
+    physical: physical.has(p.id),
     publisher: n % 5 === 0 && p.category !== 'Foundation Catalog' ? partners[i % partners.length] : 'Cognova'
   });
 });
 const money = v => 'S$' + v.toLocaleString('en-SG');
 const hours = v => v.toLocaleString('en-SG') + ' h';
-const artStyle = p => `background:repeating-radial-gradient(circle at 78% 115%,#ffffff26 0 1px,transparent 1.5px 16px),radial-gradient(circle at 25% 20%,${p.art[0]},${p.art[1]} 75%)`;
+const cover = (p, version = '') => 'media/packs/' + p.id + version + '.webp?rev=panorama';
 
 /* ---------- Account navigation ---------- */
 const navButtons = [...document.querySelectorAll('.acct-nav [data-view]')];
@@ -75,7 +75,7 @@ steps.forEach(([name, time, note], i) => {
   const p = pack(id);
   const b = document.createElement('button');
   b.type = 'button';
-  b.innerHTML = `<span class="mini-art" style="${artStyle(p)}"></span><span><b>${p.title}</b><small>${p.category} · ${money(p.price)}</small></span>`;
+  b.innerHTML = `<img class="mini-art" loading="lazy" decoding="async" src="${cover(p, '-mini')}" alt=""><span><b>${p.title}</b><small>${p.category} · ${money(p.price)}</small></span>`;
   b.addEventListener('click', () => openPack(p));
   $('suggest').append(b);
 });
@@ -104,7 +104,7 @@ function renderPacks() {
     const card = document.createElement('button');
     card.type = 'button'; card.className = 'pack';
     const st = status(p);
-    card.innerHTML = `<div class="pack-art" style="${artStyle(p)}">${st ? `<span class="pack-badge ${st[1]}">${st[0]}</span>` : ''}</div>
+    card.innerHTML = `<div class="pack-art"><img loading="lazy" decoding="async" src="${cover(p)}" alt="">${st ? `<span class="pack-badge ${st[1]}">${st[0]}</span>` : ''}</div>
       <div class="pack-body"><small>${p.category} · ${p.publisher}</small><b>${p.title}</b><p>${p.description}</p>
       <div class="pack-foot"><span>Saves ≈ ${hours(p.hours)}</span><strong>${money(p.price)}</strong></div></div>`;
     card.addEventListener('click', () => openPack(p));
@@ -119,7 +119,7 @@ const dialog = $('pack-dialog');
 let current = null;
 function openPack(p) {
   current = p;
-  $('pd-art').style.cssText = artStyle(p);
+  $('pd-photo').src = cover(p, '-wide');
   $('pd-meta').textContent = `${p.category} · ${p.publisher === 'Cognova' ? 'Published by Cognova' : p.publisher + ' · Reviewed by Cognova'}`;
   $('pd-title').textContent = p.title;
   $('pd-desc').textContent = p.description;
@@ -144,88 +144,327 @@ $('pd-save').addEventListener('click', () => {
   $('pd-save').textContent = saved.has(current.id) ? 'Saved ✓' : 'Save to my plan';
   renderPacks(); refreshPackOptions();
 });
-$('pd-book').addEventListener('click', () => { dialog.close(); refreshPackOptions(); $('booking-pack').value = current.id; showView('sessions'); $('booking-form').scrollIntoView({behavior: 'smooth', block: 'center'}); });
+$('pd-book').addEventListener('click', () => { dialog.close(); refreshPackOptions(); $('booking-pack').value = current.id; showView('sessions'); editLocation(); });
 
-/* ---------- Sessions ---------- */
-const studios = [
-  {id:'singapore', city:'Singapore', lat:1.3521, lon:103.8198, label:'SGT · UTC+08:00'},
-  {id:'tokyo', city:'Tokyo', lat:35.6762, lon:139.6503, label:'JST · UTC+09:00'},
-  {id:'sydney', city:'Sydney', lat:-33.8688, lon:151.2093, label:'AEST · UTC+10:00'},
-  {id:'dubai', city:'Dubai', lat:25.2048, lon:55.2708, label:'GST · UTC+04:00'},
-  {id:'london', city:'London', lat:51.5074, lon:-.1278, label:'BST · UTC+01:00'},
-  {id:'new-york', city:'New York', lat:40.7128, lon:-74.006, label:'EDT · UTC−04:00'},
-  {id:'san-francisco', city:'San Francisco', lat:37.7749, lon:-122.4194, label:'PDT · UTC−07:00'},
-  {id:'nairobi', city:'Nairobi', lat:-1.2921, lon:36.8219, label:'EAT · UTC+03:00'}
-];
-const radians = d => d * Math.PI / 180;
-studios.forEach(s => {
-  const a = Math.sin(radians(s.lat - 1.3521) / 2) ** 2 + Math.cos(radians(1.3521)) * Math.cos(radians(s.lat)) * Math.sin(radians(s.lon - 103.8198) / 2) ** 2;
-  s.distance = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-});
-studios.sort((a, b) => a.distance - b.distance);
-let studio = studios[0], chosenTime = '';
-const times = ['09:00', '10:30', '13:00', '14:30', '16:00'];
-const dates = []; for (let d = 13; d <= 30; d++) dates.push(`2045-06-${String(d).padStart(2, '0')}`);
-const fixed = {id:'CGN-7F3A21C4', studio:'singapore', pack:inProgress, type:'Certified test', date:'2045-06-12', time:'10:30', fixed:true};
-let bookings = store.get('cognova-demo-bookings', []).filter(b => b && typeof b.id === 'string' && studios.some(s => s.id === b.studio) && pack(b.pack) && dates.includes(b.date) && times.includes(b.time) && ['Studio session', 'Certified test'].includes(b.type));
-const saveBookings = () => store.set('cognova-demo-bookings', bookings);
-dates.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = dateFormat(d, {weekday:'short', day:'numeric', month:'long'}); $('booking-date').append(o); });
-function refreshPackOptions() {
-  const value = $('booking-pack').value;
-  $('booking-pack').replaceChildren();
-  const ordered = [...catalog].filter(p => !learned[p.id]).sort((a, b) => Number(saved.has(b.id)) - Number(saved.has(a.id)));
-  ordered.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.title + (saved.has(p.id) ? ' · Saved' : ''); $('booking-pack').append(o); });
-  if (ordered.some(p => p.id === value)) $('booking-pack').value = value;
+/* ---------- Studio directory and local booking calendar ---------- */
+const studios = window.COGNOVA_STUDIOS;
+const home = studios.find(s => s.id === 'singapore');
+function distanceFromHome(s) {
+  const rad = Math.PI / 180;
+  const halfLat = (s.lat-home.lat)*rad/2, halfLon = (s.lon-home.lon)*rad/2;
+  const a = Math.sin(halfLat)**2 + Math.cos(home.lat*rad)*Math.cos(s.lat*rad)*Math.sin(halfLon)**2;
+  return 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
-function renderTimes() {
-  chosenTime = ''; $('time-slots').replaceChildren();
-  times.forEach(t => {
-    const busy = [fixed, ...bookings].some(b => b.studio === studio.id && b.date === $('booking-date').value && b.time === t);
-    const label = document.createElement('label'); label.className = 'slot';
-    const input = document.createElement('input'); input.type = 'radio'; input.name = 'slot'; input.value = t; input.disabled = busy;
-    input.addEventListener('change', () => { chosenTime = t; $('booking-message').textContent = ''; });
-    const span = document.createElement('span'); span.textContent = t;
-    label.append(input, span); $('time-slots').append(label);
+const distanceKm = new Map(studios.map(s => [s, distanceFromHome(s)]));
+const nearestStudios = [...studios].sort((a,b) => distanceKm.get(a)-distanceKm.get(b));
+const fixed = {id:'CGN-7F3A21C4', studio:'singapore', pack:inProgress, type:'Certified test', date:'2045-06-12', time:'10:30', fixed:true};
+const bookingKey = 'cognova-demo-bookings';
+const firstDate = '2045-06-13', lastDate = '2045-11-30';
+const fullVisit = 'Studio session', testVisit = 'Certified test';
+const startTimes = {[fullVisit]:['08:30','09:00','09:30'], [testVisit]:['09:00','10:30','13:00','14:30','16:00']};
+const schedules = {
+  [fullVisit]:[['Check-in & screening',30],['Prime · infusion',30],['Read · wiring map',40],['Load Mirror',5],['Synthesize',210],['Verify',30],['Write',45]],
+  [testVisit]:[['Check-in',10],['Certified assessment',70],['Results review',10]]
+};
+const lengthOfVisit = type => schedules[type].reduce((n,stage) => n + stage[1],0);
+const duration = minutes => [Math.floor(minutes/60) ? Math.floor(minutes/60)+' hr' : '',minutes%60 ? minutes%60+' min' : ''].filter(Boolean).join(' ');
+const isDate = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+function readBookings(fallback) {
+  const records = store.get(bookingKey, fallback);
+  return Array.isArray(records) ? records.filter(b => b && typeof b.id==='string' && studios.some(s=>s.id===b.studio) && pack(b.pack) && isDate(b.date) && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.time) && Object.hasOwn(schedules,b.type)) : fallback;
+}
+let bookings = readBookings([]), studio = home, filter = 'all', month = firstDate.slice(0,7), day = '', chosenTime = '';
+let selectedStudio = false;
+const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const numberOpen = studios.filter(s=>!s.opening).length;
+$('studio-count').textContent = numberOpen+' open · '+(studios.length-numberOpen)+' in construction';
+
+function renderDirectory() {
+  const term = fold($('studio-search').value);
+  const matches = nearestStudios.filter(s => (filter==='all' || (filter==='building')===Boolean(s.opening)) && fold([s.city,s.district,s.country,s.aliases].join(' ')).includes(term));
+  $('studio-list').replaceChildren();
+  matches.forEach(s => {
+    const button = document.createElement('button');
+    button.type='button'; button.dataset.studio=s.id; button.className='branch-choice';
+    const distance = s===home ? '' : ' · '+(10*Math.round(distanceKm.get(s)/10)).toLocaleString('en-SG')+' km';
+    button.innerHTML = '<span><b>'+s.city+'</b><small>'+s.district+' · '+s.country+distance+'</small></span>';
+    if (s.opening) {
+      const status = document.createElement('small');
+      status.className = 'branch-building-label';
+      status.textContent = 'In construction';
+      button.append(status);
+    } else {
+      const dot = document.createElement('i');
+      dot.setAttribute('aria-label','Open');
+      button.append(dot);
+    }
+    button.addEventListener('click',()=>chooseStudio(s));
+    $('studio-list').append(button);
   });
+  $('branch-preview').hidden=!matches.length;
+  if (!matches.length) {
+    const empty=document.createElement('p'); empty.className='branch-empty'; empty.textContent='No Studios match your search.';
+    $('studio-list').append(empty);
+  } else chooseStudio(matches.includes(studio)?studio:matches[0]);
 }
 function chooseStudio(s) {
-  studio = s;
-  $('booking-studio-title').textContent = `${s.city} Studio`;
-  $('booking-distance').textContent = s.distance === 0 ? 'Your nearest Studio' : `${s.distance.toLocaleString()} km from Singapore`;
-  $('booking-timezone').textContent = s.label;
-  document.querySelectorAll('[data-studio]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.studio === s.id)));
-  $('booking-message').textContent = '';
-  renderTimes(); drawMap();
+  studio=s;
+  const building=Boolean(s.opening);
+  $('branch-title').textContent=s.city+' Studio';
+  $('branch-area').textContent=s.district+' · '+s.country;
+  const photos = studioPhotos(s);
+  $('branch-image').src = photos[0].src;
+  $('branch-image').alt = photos[0].alt;
+  $('branch-enlarge').textContent = photos.length > 1 ? 'View '+photos.length+' photos' : 'View photo';
+  $('branch-status').textContent=building?'In construction':'Open for booking';
+  $('branch-status').classList.toggle('building',building);
+  $('sync-label').textContent=building?'Planned Sync scanners':'Sync scanners';
+  $('assessment-label').textContent=building?'Planned assessment stations':'Assessment stations';
+  $('branch-sync').textContent=s.scanners;
+  $('branch-stations').textContent=s.stations;
+  $('branch-note').textContent=building?'Target opening · '+s.opening:(s.id==='singapore'?'Your home Studio':'Appointments in local time');
+  $('select-studio').disabled=building;
+  $('select-studio').textContent=building?'Bookings not yet open':'Book this Studio →';
+  $('booking-message').textContent='';
+  document.querySelectorAll('#studio-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.studio===s.id)));
+  drawMap();
 }
-studios.forEach(s => {
-  const b = document.createElement('button'); b.type = 'button'; b.dataset.studio = s.id; b.textContent = s.city;
-  b.addEventListener('click', () => chooseStudio(s)); $('studio-list').append(b);
+function studioPhotos(s) {
+  const inside = (s.interiors || []).map(photo => {
+    const path = 'media/studios/'+s.id+'-interior/'+photo.id;
+    return {...photo, src:path+'.webp', thumb:path+'-thumb.webp'};
+  });
+  const src = 'media/studios/'+s.id+'.webp?rev=relief';
+  return [...inside, {src, thumb:src, label:s.opening?'Construction site':'Studio entrance',
+    alt:(s.opening?'Construction site at ':'Entrance to ')+s.district+' Studio in '+s.city+'.'}];
+}
+const gallery = $('branch-gallery');
+let galleryPhotos = [], galleryIndex = 0;
+function showGalleryPhoto(index) {
+  galleryIndex = index;
+  const photo = galleryPhotos[index];
+  $('gallery-image').alt = photo.alt;
+  $('gallery-image').src = photo.src;
+  $('gallery-label').textContent = photo.label;
+  $('gallery-position').textContent = galleryPhotos.length > 1 ? (index+1)+' / '+galleryPhotos.length : '';
+  [...$('gallery-views').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+}
+$('branch-enlarge').addEventListener('click',()=>{
+  galleryPhotos = studioPhotos(studio);
+  $('gallery-title').textContent = studio.city+' Studio';
+  const views = $('gallery-views');
+  views.replaceChildren();
+  views.hidden = galleryPhotos.length === 1;
+  if (!views.hidden) galleryPhotos.forEach((photo,i)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    const thumb = new Image();
+    thumb.src = photo.thumb; thumb.alt = '';
+    button.append(thumb,document.createTextNode(photo.label));
+    button.addEventListener('click',()=>showGalleryPhoto(i));
+    views.append(button);
+  });
+  showGalleryPhoto(0);
+  gallery.showModal();
 });
-$('booking-date').addEventListener('change', renderTimes);
+gallery.addEventListener('keydown',event=>{
+  if (galleryPhotos.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const step = event.key==='ArrowRight'?1:-1;
+  showGalleryPhoto((galleryIndex+step+galleryPhotos.length)%galleryPhotos.length);
+  $('gallery-views').children[galleryIndex].focus();
+});
+$('gallery-close').addEventListener('click',()=>gallery.close());
+gallery.addEventListener('click',event=>{if(event.target===gallery) gallery.close();});
+$('studio-search').addEventListener('input',renderDirectory);
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  filter=button.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  renderDirectory();
+}));
+function editLocation() {
+  selectedStudio=false; chosenTime=''; day='';
+  $('booking-form').hidden=true; $('studio-picker').hidden=false; $('booking-message').textContent='';
+  $('studio-search').focus({preventScroll:true});
+  $('studio-picker').scrollIntoView({block:'start'});
+}
+$('change-studio').addEventListener('click',editLocation);
+$('select-studio').addEventListener('click',()=>{
+  if(studio.opening) return;
+  selectedStudio=true; month=firstDate.slice(0,7); day=''; chosenTime='';
+  $('book-location-name').textContent=studio.city+' Studio';
+  $('book-location-area').textContent=studio.district+' · '+studio.country;
+  $('studio-picker').hidden=true; $('booking-form').hidden=false;
+  renderSchedule();
+  $('booking-pack').focus({preventScroll:true}); $('booking-form').scrollIntoView({block:'start'});
+});
+function refreshPackOptions() {
+  const value=$('booking-pack').value;
+  $('booking-pack').replaceChildren();
+  const ordered=catalog.filter(p=>!learned[p.id]).sort((a,b)=>Number(saved.has(b.id))-Number(saved.has(a.id)));
+  ordered.forEach(p=>{const o=new Option(p.title+(saved.has(p.id)?' · Saved':''),p.id); $('booking-pack').append(o);});
+  if(ordered.some(p=>p.id===value)) $('booking-pack').value=value;
+}
+
+// Civil dates belong to the selected Studio. Slot inventories are repeatable across reloads.
+const typeOfVisit=()=>$('booking-type').value;
+const minutesOf=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+const clock=m=>[Math.floor(m/60),m%60].map(n=>String(n).padStart(2,'0')).join(':');
+const offsets=new Map();
+function offsetMinutes(zone,date) {
+  const key=zone+date;
+  if(!offsets.has(key)) {
+    const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:'longOffset'});
+    const raw=fmt.formatToParts(new Date(date+'T12:00:00Z')).find(p=>p.type==='timeZoneName').value;
+    const m=raw.match(/([+-])(\d\d):(\d\d)/);
+    offsets.set(key,m?(m[1]==='-'?-1:1)*(Number(m[2])*60+Number(m[3])):0);
+  }
+  return offsets.get(key);
+}
+function localZone() {
+  const n=offsetMinutes(studio.zone,day || month+'-15');
+  return 'Studio local time · UTC'+(n<0?'−':'+')+clock(Math.abs(n));
+}
+function windowFor(s,date,time,type) {
+  const minutes=minutesOf(time)-offsetMinutes(s.zone,date)-(type===fullVisit?30:0);
+  const start=Date.parse(date+'T00:00:00Z')/60000+minutes;
+  return [start,start+lengthOfVisit(type)];
+}
+function overlaps(date,time,type) {
+  const [start,end]=windowFor(studio,date,time,type);
+  return [fixed,...bookings].some(b=>{
+    const s=studios.find(s=>s.id===b.studio);
+    const [from,to]=windowFor(s,b.date,b.time,b.type);
+    return from<end && start<to;
+  });
+}
+function remaining(date,time,type) {
+  const slots=startTimes[type], i=slots.indexOf(time);
+  if(i<0 || studio.opening) return 0;
+  const ordinal=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
+  const location=studios.indexOf(studio)+1;
+  const seed=Math.imul(ordinal+97,2654435761)^Math.imul(location*31+i+1,2246822507);
+  // A scanner takes one day visit. Split the scanner pool across morning start times.
+  const capacity=type===fullVisit ? Math.floor(studio.scanners/slots.length)+Number(i<studio.scanners%slots.length) : studio.stations;
+  const reserved=(ordinal+location*5)%17===0?capacity:((seed^(seed>>>16))>>>0)%(capacity+1);
+  const mine=bookings.filter(b=>b.date===date && b.time===time && b.type===type && b.studio===studio.id).length;
+  return Math.max(0,capacity-reserved-mine);
+}
+const dateKey=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+function monthOffset(amount) {
+  const [year,m]=month.split('-').map(Number);
+  return dateKey(year,m-1+amount,1).slice(0,7);
+}
+function renderCalendar() {
+  const type=typeOfVisit(), first=month+'-01', end=monthOffset(1)+'-01';
+  $('month-title').textContent=dateFormat(first,{month:'long',year:'numeric'});
+  $('prev-month').disabled=month<=firstDate.slice(0,7);
+  $('next-month').disabled=month>=lastDate.slice(0,7);
+  const cells=$('calendar-days'); cells.replaceChildren();
+  const lead=(new Date(first+'T12:00:00Z').getUTCDay()+6)%7;
+  for(let i=0;i<lead;i++) cells.append(document.createElement('span'));
+  const [year,m]=month.split('-').map(Number);
+  const days=[];
+  for(let d=1,date=first;date<end;date=dateKey(year,m-1,++d)){
+    const released=date>=firstDate && date<=lastDate;
+    const total=released?startTimes[type].reduce((n,time)=>n+remaining(date,time,type),0):0;
+    days.push({d,date,released,total});
+  }
+  if(!days.some(c=>c.date===day && c.total)) day=days.find(c=>c.total)?.date||'';
+  for(const c of days){
+    const b=document.createElement('button'); b.type='button'; b.disabled=!c.total;
+    b.setAttribute('aria-pressed',String(c.date===day));
+    b.setAttribute('aria-label',dateFormat(c.date)+', '+(c.released?(c.total?c.total+(c.total===1?' place left':' places left'):'Fully booked'):'Unavailable'));
+    b.innerHTML='<b>'+c.d+'</b><small>'+(c.released?(c.total?c.total+' left':'Full'):'—')+'</small>';
+    b.addEventListener('click',()=>{
+      day=c.date;chosenTime='';$('booking-message').textContent='';renderSchedule();
+      cells.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    cells.append(b);
+  }
+}
+function renderTimes() {
+  const type=typeOfVisit(),list=$('time-slots');list.replaceChildren();
+  $('slot-title').textContent=day?dateFormat(day,{weekday:'short',day:'numeric',month:'long'}):'No dates available';
+  $('booking-timezone').textContent=localZone();
+  if(!day){chosenTime='';return;}
+  if(chosenTime && (!remaining(day,chosenTime,type)||overlaps(day,chosenTime,type))) chosenTime='';
+  startTimes[type].forEach(time=>{
+    const left=remaining(day,time,type), conflict=overlaps(day,time,type);
+    const b=document.createElement('button'); b.type='button'; b.disabled=!left||conflict; b.setAttribute('aria-pressed',String(time===chosenTime));
+    const availability=left?left+(left===1?' place left':' places left'):'Fully booked';
+    b.innerHTML='<b>'+time+'</b><span>'+availability+(conflict?' · Schedule conflict':'')+'</span>';
+    b.addEventListener('click',()=>{
+      chosenTime=time; $('booking-message').textContent='';
+      [...list.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderPlan();
+    }); list.append(b);
+  });
+}
+function renderPlan() {
+  const type=typeOfVisit(),p=pack($('booking-pack').value);
+  const phases=schedules[type]; let offset=chosenTime ? minutesOf(chosenTime)-(type===fullVisit?30:0) : null;
+  $('visit-length').textContent='About '+duration(lengthOfVisit(type))+' on site';
+  const ol=$('visit-stages'); ol.replaceChildren();
+  phases.forEach(([name,mins])=>{
+    const li=document.createElement('li');
+    li.innerHTML='<b>'+name+'</b><span>'+duration(mins)+'</span>'+(offset===null?'':'<time>'+clock(offset)+'–'+clock(offset+mins)+'</time>');ol.append(li);
+    if(offset!==null)offset+=mins;
+  });
+  $('visit-followup').textContent=type===fullVisit?'After Write: '+p.nights+' nights of consolidation at home. Allow about 90 min for a separate Certified test.':'Your test appointment includes check-in, assessment and a results review.';
+  $('booking-review').textContent=chosenTime?p.title+' · '+dateFormat(day,{day:'numeric',month:'short'})+' · '+chosenTime+' · '+studio.city:'Select a start time to confirm your booking.';
+  $('booking-confirm').disabled=!selectedStudio||!chosenTime;
+}
+function renderSchedule() {
+  if(!selectedStudio)return;
+  renderCalendar(); renderTimes(); renderPlan();
+}
+for(const [id,step] of [['prev-month',-1],['next-month',1]]){
+  $(id).addEventListener('click',()=>{month=monthOffset(step);day='';chosenTime='';$('booking-message').textContent='';renderSchedule();});
+}
+$('booking-type').addEventListener('change',()=>{chosenTime='';$('booking-message').textContent='';renderSchedule();});
+$('booking-pack').addEventListener('change',()=>{$('booking-message').textContent='';renderPlan();});
+$('calendar-window').textContent='Booking window · 13 Jun–30 Nov 2045';
+
+function updateBookings(change) {
+  // Serialise local edits from multiple account tabs when Web Locks is available.
+  const apply=()=>{
+    bookings=readBookings(bookings);
+    const message=change();
+    store.set(bookingKey,bookings);
+    renderUpcoming(); renderSchedule(); $('booking-message').textContent=message;
+  };
+  return navigator.locks ? navigator.locks.request(bookingKey,apply) : apply();
+}
+window.addEventListener('storage',e=>{if(e.key===bookingKey||e.key===null){bookings=readBookings([]);renderUpcoming();renderSchedule();}});
 function renderUpcoming() {
-  const list = $('upcoming'); list.replaceChildren();
-  [fixed, ...bookings].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(b => {
-    const s = studios.find(x => x.id === b.studio), p = pack(b.pack);
-    const row = document.createElement('article'); row.className = 'appt';
-    row.innerHTML = `<div class="appt-date"><small>${dateFormat(b.date, {month:'short'})}</small><strong>${Number(b.date.slice(8))}</strong></div>
-      <div class="appt-info"><b>${p.title} · ${b.type}</b><span>${dateFormat(b.date, {weekday:'long'})}, ${b.time} · ${s.city} Studio · Ref ${b.id}</span></div>`;
-    if (b.fixed) { const tag = document.createElement('span'); tag.className = 'appt-tag'; tag.textContent = 'Completes your Spanish journey'; row.append(tag); }
-    else {
-      const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn-line'; cancel.textContent = 'Cancel';
-      cancel.setAttribute('aria-label', `Cancel ${p.title} on ${dateFormat(b.date)} at ${b.time}`);
-      cancel.addEventListener('click', () => { bookings = bookings.filter(x => x.id !== b.id); saveBookings(); renderUpcoming(); renderTimes(); $('booking-message').textContent = 'Booking cancelled.'; });
-      row.append(cancel);
-    }
+  const list=$('upcoming'); list.replaceChildren();
+  [fixed,...bookings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(b=>{
+    const s=studios.find(x=>x.id===b.studio),p=pack(b.pack);
+    const row=document.createElement('article');row.className='appt';
+    row.innerHTML='<div class="appt-date"><small>'+dateFormat(b.date,{month:'short'})+'</small><strong>'+Number(b.date.slice(8))+'</strong></div><div class="appt-info"><b></b><span></span></div>';
+    row.querySelector('.appt-info b').textContent=p.title+' · '+b.type;
+    row.querySelector('.appt-info span').textContent=dateFormat(b.date,{weekday:'long',day:'numeric',month:'long'})+', '+b.time+' local · '+s.city+' / '+s.district+' · Ref '+b.id;
+    if(b.fixed){const tag=document.createElement('span');tag.className='appt-tag';tag.textContent='Completes your Spanish journey';row.append(tag);}
+    else {const cancel=document.createElement('button');cancel.type='button';cancel.className='btn-line';cancel.textContent='Cancel';
+      cancel.setAttribute('aria-label','Cancel '+p.title+' on '+dateFormat(b.date)+' at '+b.time);
+      cancel.addEventListener('click',()=>updateBookings(()=>{bookings=bookings.filter(x=>x.id!==b.id);return 'Booking cancelled.';}));row.append(cancel);}
     list.append(row);
   });
 }
-$('booking-form').addEventListener('submit', e => {
+$('booking-form').addEventListener('submit',e=>{
   e.preventDefault();
-  if (!chosenTime) { $('booking-message').textContent = 'Choose a time.'; return; }
-  const b = {id:'CGN-' + (crypto.randomUUID?.() || String(Date.now())).replace(/-/g, '').slice(0, 8).toUpperCase(), studio:studio.id, pack:$('booking-pack').value, type:$('booking-type').value, date:$('booking-date').value, time:chosenTime};
-  bookings.push(b); saveBookings(); renderUpcoming(); renderTimes();
-  $('booking-message').textContent = `Booked. Confirmation ${b.id} is in Upcoming.`;
+  const time=chosenTime, date=day, type=typeOfVisit(), id=studio.id, skill=$('booking-pack').value;
+  if(!selectedStudio||studio.opening||!date||!time)return;
+  updateBookings(()=>{
+    if(!selectedStudio||studio.id!==id||date<firstDate||date>lastDate||!remaining(date,time,type)||overlaps(date,time,type)){
+      chosenTime=''; return 'That start time is no longer available. Choose another time.';
+    }
+    const ref='CGN-'+(crypto.randomUUID?.()||String(Date.now())).replace(/-/g,'').slice(0,8).toUpperCase();
+    bookings.push({id:ref,studio:id,pack:skill,type,date,time}); chosenTime='';
+    return 'Booked · '+studio.city+' / '+studio.district+' · '+dateFormat(date)+' at '+time+' local. Confirmation '+ref+' is in Upcoming.';
+  });
 });
+
 [
   ['2045-06-06', 'Spanish', 'Studio session · Singapore'],
   ['2045-04-18', 'Python Programming', 'Certified test · 96/100'],
@@ -270,8 +509,59 @@ function inside(lo, la, poly) { let c = false; for (let i = 0, k = poly.length -
     if (land.some(p => inside(lo, la, p))) { const x = mapX(lo).toFixed(1), y = mapY(la).toFixed(1); d += `M${x} ${y}m-${r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`; }
   }
   $('map-land').setAttribute('d', d);
+  $('atlas-land').setAttribute('d', d);
 })();
-const home = studios.find(s => s.id === 'singapore');
+
+// Offsets place nearby city labels on separate lines while each pin stays at its coordinates.
+const labelOffsets = {
+  'san-francisco': [-13, 20], toronto: [-14, -24], 'new-york': [15, 30], boston: [26, -12],
+  'sao-paulo': [16, 12], manchester: [-23, -23], london: [-30, 7], paris: [3, 34],
+  berlin: [23, -12], dubai: [-16, -13], bengaluru: [-12, 22], singapore: [-15, 23],
+  chengdu: [-17, -1], beijing: [-11, -25], shanghai: [15, -34], hangzhou: [34, 34],
+  shenzhen: [-4, 36], tokyo: [27, -6], osaka: [33, 19], sydney: [16, -15], melbourne: [-14, 21]
+};
+function drawOverviewMap() {
+  $('atlas-open').textContent = numberOpen + ' open';
+  $('atlas-planned').textContent = (studios.length - numberOpen) + ' in construction';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function element(name, attrs) {
+    const node = document.createElementNS(svgNS, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+  const cities = $('atlas-cities');
+  studios.slice().sort((a, b) => a.city.localeCompare(b.city, 'en')).forEach(s => {
+    const x = mapX(s.lon), y = mapY(s.lat);
+    const [dx, dy] = labelOffsets[s.id] || [15, 4];
+    const direction = Math.sign(dx), tx = x + dx, ty = y + dy;
+    const link = element('a', {
+      href: '#book/' + s.id, class: s.opening ? 'atlas-city planned' : 'atlas-city',
+      'aria-label': s.city + ' Studio, ' + (s.opening ? 'in construction' : 'open')
+    });
+    const leader = element('path', {d: 'M'+x+' '+y+' L'+(tx-direction*8)+' '+ty+' H'+(tx-direction*3)});
+    const dot = element('circle', {cx: x, cy: y, r: s.opening ? 3.4 : 3});
+    const name = element('text', {x: tx, y: ty, 'text-anchor': dx < 0 ? 'end' : 'start', dy: '.32em'});
+    name.textContent = s.city;
+    link.append(leader, dot, name);
+    cities.append(link);
+  });
+}
+drawOverviewMap();
+
+function revealStudio(s) {
+  filter = 'all';
+  $('studio-search').value = '';
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+  studio = s;
+  renderDirectory();
+}
+document.addEventListener('studio:open', event => {
+  const target = studios.find(s => s.id === event.detail);
+  editLocation();
+  revealStudio(target || home);
+  $('studio-list').querySelector('[aria-pressed="true"]').scrollIntoView({block:'nearest'});
+});
+
 function drawMap() {
   const route = $('map-route');
   if (studio === home) route.setAttribute('d', '');
@@ -283,12 +573,18 @@ function drawMap() {
   $('map-markers').replaceChildren();
   studios.forEach(s => {
     const b = document.createElement('button'); b.type = 'button';
-    b.className = 'map-pin' + (s === studio ? ' active' : '') + (s === home ? ' home' : '') + (mapX(s.lon) > MW * .78 ? ' flip' : '');
+    b.className = 'map-pin' + (s.opening ? ' building' : '') + (s === studio ? ' active' : '') + (s === home ? ' home' : '') + (mapX(s.lon) > MW * .78 ? ' flip' : '');
     b.style.left = `${mapX(s.lon) / MW * 100}%`; b.style.top = `${mapY(s.lat) / MH * 100}%`;
     b.innerHTML = `<i aria-hidden="true"></i><span>${s.city}</span>`;
-    b.setAttribute('aria-label', `${s.city} Studio${s === home ? ', nearest to you' : ''}`);
+    b.setAttribute('aria-label', `${s.city} Studio, ${s.opening ? 'in construction' : 'open'}`);
     b.setAttribute('aria-pressed', String(s === studio));
-    b.addEventListener('click', () => chooseStudio(s));
+    b.addEventListener('click', () => {
+      revealStudio(s);
+      document.querySelector('.network-details').open=false;
+      const link=$('studio-list').querySelector('[aria-pressed="true"]');
+      link.focus({preventScroll:true});
+      link.scrollIntoView({block:'nearest'});
+    });
     $('map-markers').append(b);
   });
 }
@@ -361,6 +657,8 @@ function certificateElement(c) {
     <div class="cert-strip"><span>Issued ${dateFormat(c.date)} · Singapore Studio</span><span>Cognova Technologies · Singapore</span></div></div>`;
   return frame;
 }
+const certificateStack = document.querySelector('.certificate-stack');
+certificates.forEach(c => certificateStack.append(certificateElement(c)));
 const certDialog = document.createElement('dialog'); certDialog.className = 'cert-dialog'; certDialog.setAttribute('aria-label', 'Certificate');
 certDialog.innerHTML = `<div class="cert-dialog-bar"><div><p class="cert-dialog-label">Cognova Certified</p><h3 class="cert-dialog-title"></h3></div><button class="cert-close" type="button" aria-label="Close certificate">×</button></div><div class="cert-dialog-view"></div><div class="cert-details"><div><span>Status</span><b class="cert-valid">Valid</b></div><div><span>Holder</span><b>Maya Tan</b></div><div><span>Issued</span><b class="cert-d-date"></b></div><div><span>Certificate ID</span><b class="cert-d-id"></b></div><button type="button" class="cert-copy">Copy ID</button></div>`;
 document.body.append(certDialog);
@@ -387,5 +685,5 @@ certificates.forEach(c => {
 });
 $('certificate-grid').insertAdjacentHTML('beforeend', '<div class="cert-pending"><b>Spanish</b>Certified test on Monday 12 June, 10:30.<br>Your certificate will appear here once you pass.</div>');
 
-refreshPackOptions(); renderPacks(); chooseStudio(studios[0]); renderUpcoming();
+refreshPackOptions(); renderPacks(); renderDirectory(); renderUpcoming();
 })();
