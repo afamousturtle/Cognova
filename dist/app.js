@@ -57,7 +57,7 @@ siteTabs.forEach((tab, index) => {
   });
 });
 function syncPage() {
-  openPage(['debate', 'marketplace'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'company', false);
+  openPage(location.hash === '#marketplace' ? 'marketplace' : 'company', false);
 }
 window.addEventListener('hashchange', syncPage);
 document.querySelectorAll('[data-company-link]').forEach(link => link.addEventListener('click', () => openPage('company', false)));
