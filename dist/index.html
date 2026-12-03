@@ -1,13 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0b"><meta name="description" content="Cognova is a public benefit-oriented technology company pioneering the future of human learning through cognitive computing."><title>Cognova Technologies</title><link rel="icon" type="image/svg+xml" href="assets/cognova-logo.svg"><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova</a><nav class="site-nav" aria-label="Cognova"><a href="#how">How it works</a><a href="#ecosystem">Products</a><a href="#research">Research</a><a href="#access">Access</a></nav><a class="account-link" href="#account" aria-label="My account, Maya Tan"><span class="avatar" aria-hidden="true">MT</span><span class="account-name">Maya</span></a></header><main><div id="company-page">
+<header><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova</a><nav class="site-nav" aria-label="Cognova"><a href="#overview">Synthetic Learning</a><a href="#skillpacks">SkillPacks</a><a href="#access">Access</a><a href="#company">Company</a></nav><a class="account-link" href="#account" aria-label="My account, Maya Tan"><span class="avatar" aria-hidden="true">MT</span><span class="account-name">Maya</span></a></header>
+<nav class="subnav" aria-label="Synthetic Learning"><a class="subnav-title" href="#overview">Synthetic Learning</a><div class="subnav-links"><a href="#overview" data-tab="overview">Overview</a><a href="#technology" data-tab="technology">Technology</a></div><a class="subnav-cta" href="#book">Book a session</a></nav>
+<main><div id="company-page">
+<div id="overview-page" data-page="overview">
 <section class="hero" id="home">
 <div class="hero-inner">
+<canvas class="field-canvas" aria-hidden="true"></canvas>
 <div class="hero-copy">
 <h1>Become more.</h1>
 <p class="hero-description">Synthetic Learning writes new knowledge and skills directly into the brain. Learn in weeks what used to take years.</p>
 <div class="hero-actions">
-<a class="button light" href="#how">How it works</a>
-<a class="button ghost" href="#account">My account <span aria-hidden="true">→</span></a>
+<a class="button light" href="#skillpacks">Explore SkillPacks</a>
+<a class="button ghost" href="#how">How it works <span aria-hidden="true">→</span></a>
 </div>
 </div>
 <div class="instrument" aria-hidden="true">
@@ -30,29 +34,32 @@
 <div><strong>1</strong><span>day in the Studio, from scan to new skill</span></div>
 </section>
 
+<section class="section" id="skillpacks">
+<p class="eyebrow">SkillPacks</p>
+<h2>What will you learn?</h2>
+<p class="lead">Each SkillPack is one skill, with a defined scope and its own Certified test. Choose from Cognova and from partners we review.</p>
+<div class="fields">
+<a class="field" href="#store" style="--a:#c8f3ff;--b:#4aa8ff"><span class="field-art" aria-hidden="true"></span><h3>Languages</h3><p>Mandarin, Spanish, Japanese, Arabic, Singapore Sign Language</p><small>From S$3,400</small></a>
+<a class="field" href="#store" style="--a:#3a3f5c;--b:#06070d"><span class="field-art" aria-hidden="true"></span><h3>Technology</h3><p>Python, web development, data analysis, cybersecurity</p><small>From S$2,600</small></a>
+<a class="field" href="#store" style="--a:#a99bff;--b:#5b4bff"><span class="field-art" aria-hidden="true"></span><h3>Music &amp; Sound</h3><p>Piano, composition, audio production, jazz improvisation</p><small>From S$2,900</small></a>
+<a class="field" href="#store" style="--a:#e2dcff;--b:#7a3cff"><span class="field-art" aria-hidden="true"></span><h3>Design &amp; Arts</h3><p>Graphic design, architecture, 3D modeling, animation</p><small>From S$2,400</small></a>
+<a class="field" href="#store" style="--a:#e3e7f2;--b:#5f6a8a"><span class="field-art" aria-hidden="true"></span><h3>Science &amp; Research</h3><p>Statistics, molecular biology, climate science, astronomy</p><small>From S$3,100</small></a>
+<a class="field" href="#store" style="--a:#e6e8ef;--b:#8a90a6"><span class="field-art" aria-hidden="true"></span><h3>Business</h3><p>Project management, financial analysis, negotiation</p><small>From S$2,200</small></a>
+<a class="field" href="#store" style="--a:#d4f3ee;--b:#2f8f88"><span class="field-art" aria-hidden="true"></span><h3>Craft &amp; Making</h3><p>Woodworking, ceramics, culinary techniques, electronics</p><small>From S$2,100</small></a>
+<a class="field" href="#store" style="--a:#eef2ff;--b:#9fb2ff"><span class="field-art" aria-hidden="true"></span><h3>Foundation</h3><p>Literacy, numeracy, digital and vocational skills</p><small>From S$890 · free through Access</small></a>
+</div>
+</section>
+
 <section class="how section" id="how">
-<p class="eyebrow">Synthetic Learning</p>
-<h2>Seven steps. One new skill.</h2>
-<p class="how-intro">We copy your brain’s wiring into hardware, work out exactly what must change to give you a new skill, test those changes on the copy, then write them into your brain.</p>
-<ol class="steps">
-<li><span>01</span><h3>Prime</h3><p>An IV infusion makes your synapses readable.</p></li>
-<li><span>02</span><h3>Read</h3><p>A helmet scanner maps every connection in your brain.</p></li>
-<li><span>03</span><h3>Mirror</h3><p>The map is rebuilt in hardware: your Mirror.</p></li>
-<li><span>04</span><h3>Synthesize</h3><p>AI works out the exact changes the skill needs.</p></li>
-<li><span>05</span><h3>Verify</h3><p>The changes are tested on your Mirror first.</p></li>
-<li><span>06</span><h3>Write</h3><p>The scanner applies the changes to your brain.</p></li>
-<li><span>07</span><h3>Consolidate</h3><p>They settle as you sleep. Then you take a test.</p></li>
+<p class="eyebrow">How it works</p>
+<h2>Map. Compute. Write.</h2>
+<p class="lead">One day in a Cognova Studio, a few nights of normal sleep, and a test that proves the new skill is yours.</p>
+<ol class="beats">
+<li><svg class="beat-art" viewBox="0 0 240 120" aria-hidden="true"><defs><linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="#7cdcff" stop-opacity="0"/><stop offset=".5" stop-color="#7cdcff"/><stop offset="1" stop-color="#7cdcff" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="#a99bff" stroke-width="1.2"><circle cx="120" cy="60" r="52" stroke-dasharray="1.5 6" opacity=".5"/><circle cx="120" cy="60" r="38" stroke-dasharray="1.5 5" opacity=".7"/><circle cx="120" cy="60" r="24" stroke-dasharray="1.5 4"/></g><circle cx="120" cy="60" r="3" fill="#7cdcff"/><rect class="scanline" x="40" y="59" width="160" height="2" fill="url(#scan)"/></svg><span>01</span><h3>Map</h3><p>After a short infusion, a helmet scanner maps every connection in your brain. No surgery, no implant.</p><small>In the Studio</small></li>
+<li><svg class="beat-art" viewBox="0 0 240 120" aria-hidden="true"><circle cx="22" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="37" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="52" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="82" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="112" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="127" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="142" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="157" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="172" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="187" cy="16" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="202" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="217" cy="16" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="22" cy="33" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="37" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="52" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="82" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="112" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="127" cy="33" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="142" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="157" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="172" cy="33" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="187" cy="33" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="202" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="217" cy="33" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="22" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="37" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="52" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="82" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="50" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="112" cy="50" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="127" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="142" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="157" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="172" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="187" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="202" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="217" cy="50" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="22" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="37" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="52" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="82" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="112" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="127" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="142" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="157" cy="67" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="172" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="187" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="202" cy="67" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="217" cy="67" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="22" cy="84" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="37" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="52" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="82" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="112" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="127" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="142" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="157" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="172" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="187" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="202" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="217" cy="84" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="22" cy="101" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="37" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="52" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="67" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="82" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="97" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="112" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="127" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="142" cy="101" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="157" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/><circle cx="172" cy="101" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="187" cy="101" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="202" cy="101" r="2.6" fill="#7cdcff" opacity="1" class="lit"/><circle cx="217" cy="101" r="1.6" fill="#ffffff" opacity="0.22"/></svg><span>02</span><h3>Compute</h3><p>Cognova Core rebuilds your brain’s wiring in hardware, designs the changes your new skill needs, and tests them there first.</p><small>In Cognova Core</small></li>
+<li><svg class="beat-art" viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M10 60 C40 20 60 20 90 60 S140 100 170 60 S215 25 230 45" stroke="#7cdcff"/><path d="M10 72 C40 40 60 40 90 72 S140 104 170 72 S215 45 230 60" stroke="#a99bff" opacity=".6"/><path d="M10 84 C40 60 60 60 90 84 S140 108 170 84 S215 66 230 76" stroke="#5b4bff" opacity=".5"/></g></svg><span>03</span><h3>Write</h3><p>The scanner writes the changes into your brain. They settle as you sleep, then you take your Certified test.</p><small>In the Studio, then at home</small></li>
 </ol>
-<details class="more">
-<summary>The technology <span aria-hidden="true">+</span></summary>
-<dl class="tech">
-<div><dt>Synaptic tracers</dt><dd>Short-lived nanoparticles, delivered by IV infusion, that bind temporarily to synapses so the scanner can read and adjust them.</dd></div>
-<div><dt>Sync scanner</dt><dd>A helmet-style scanner that reads and writes through the tracers, with no surgery.</dd></div>
-<div><dt>The wiring map</dt><dd>A complete record of roughly 86 billion neurons and 100 trillion connections, with the strength of each.</dd></div>
-<div><dt>The Mirror</dt><dd>A reproduction of your brain’s structure in physical artificial neurons, on Cognova Core’s neuromorphic array.</dd></div>
-<div><dt>The synthesis model</dt><dd>The AI inside Cognova Core that computes your delta: the personal set of wiring changes that gives you one new skill.</dd></div>
-</dl>
-</details>
+<a class="text-link" href="#technology">Explore the technology <span aria-hidden="true">→</span></a>
 </section>
 
 <section class="ecosystem section" id="ecosystem">
@@ -91,16 +98,6 @@
 <p class="for">Used by career changers, employers training their teams, migrants and travelers, artists, and people supported by our Access Initiative.</p>
 </section>
 
-<section class="vision section">
-<p class="eyebrow">Vision</p>
-<h2>A world where everyone can become whoever they aspire to be.</h2>
-<ul class="values">
-<li><strong>Accessibility</strong><span>Knowledge and skills should not be the privilege of a few.</span></li>
-<li><strong>Empowerment</strong><span>Technology should expand individual freedom of choice.</span></li>
-<li><strong>Human-Centered</strong><span>Technological progress should serve human development.</span></li>
-</ul>
-</section>
-
 <section class="access section" id="access">
 <div>
 <p class="eyebrow">Cognova Access Initiative</p>
@@ -114,18 +111,14 @@
 </div>
 </section>
 
-<section class="research section" id="research">
-<p class="eyebrow">Research</p>
-<h2>Built on published science.</h2>
-<p class="research-intro">Four independent studies made Synthetic Learning possible. Two of our own turned it into a working service. Select a paper to read its finding.</p>
-<div class="papers">
-<details><summary><span>2033</span><b>Synaptic tracers in the living primate brain</b><i>Okafor et al.</i></summary><p>Infused nanoparticles bound selectively to synapses and reported the strength of each under external imaging. <em>Journal of Synaptic Engineering</em>, 4(2).</p></details>
-<details><summary><span>2035</span><b>Whole-brain imaging in a living human</b><i>Lindqvist, Rao et al.</i></summary><p>The first complete wiring map of a living human brain, without surgery. A repeat scan a week later matched closely. <em>Annals of Connectomics</em>, 11(1).</p></details>
-<details><summary><span>2036</span><b>Connectome sufficiency</b><i>Chen et al.</i></summary><p>Wiring maps of 212 volunteers predicted which of 40 skills each held with 91% accuracy: learned abilities live in structure. <em>Annals of Connectomics</em>, 12(3).</p></details>
-<details><summary><span>2037</span><b>A neuromorphic array at human-brain scale</b><i>Tanaka et al.</i></summary><p>90 billion physical artificial neurons that run a full human wiring map. <em>Neuromorphic Systems</em>, 9(4).</p></details>
-<details><summary><span>2039</span><b>Delta synthesis</b><i>Chen, Rao et al. · Cognova</i></summary><p>Computing the wiring changes that produce a target ability. Every delta proved personal. <em>Journal of Synaptic Engineering</em>, 10(1).</p></details>
-<details><summary><span>2040</span><b>First-in-human trial</b><i>Rao, Chen et al. · Cognova</i></summary><p>19 of 24 adults reached conversational proficiency in a new language, with no serious adverse events. <em>Clinical Neurotechnology</em>, 2(1).</p></details>
-</div>
+<section class="vision section" id="company">
+<p class="eyebrow">Vision</p>
+<h2>A world where everyone can become whoever they aspire to be.</h2>
+<ul class="values">
+<li><strong>Accessibility</strong><span>Knowledge and skills should not be the privilege of a few.</span></li>
+<li><strong>Empowerment</strong><span>Technology should expand individual freedom of choice.</span></li>
+<li><strong>Human-Centered</strong><span>Technological progress should serve human development.</span></li>
+</ul>
 </section>
 
 <section class="people section" id="people">
@@ -151,14 +144,110 @@
 <section class="know section" id="know">
 <p class="eyebrow">Good to know</p>
 <div class="faq">
-<details><summary>Does it train my body?<span aria-hidden="true">+</span></summary><p>No. Synthetic Learning changes the brain, not the body. Knowledge transfers well; physical skills still need practice.</p></details>
-<details><summary>Do I get experience too?<span aria-hidden="true">+</span></summary><p>A SkillPack transfers what it specifies. Judgment built over years of practice does not come with it.</p></details>
-<details><summary>Can I learn several skills at once?<span aria-hidden="true">+</span></summary><p>One at a time. Each new SkillPack starts with a fresh brain scan.</p></details>
+<details><summary>How long does it take?<span aria-hidden="true">+</span></summary><p>One day in a Studio, then two to four nights of consolidation while you sleep at home. You take your Certified test a few days later.</p></details>
 <details><summary>Where do sessions take place?<span aria-hidden="true">+</span></summary><p>In a Cognova Studio, one of our clinics. Every session includes an IV infusion, and you go home the same day.</p></details>
+<details><summary>What does the price include?<span aria-hidden="true">+</span></summary><p>Everything from scan to certificate: the Studio session, the computation in Cognova Core, and the Certified test.</p></details>
 <details><summary>Is success guaranteed?<span aria-hidden="true">+</span></summary><p>Not every synthesis fully succeeds. The Certified test confirms that yours did.</p></details>
 <details><summary>Can I undo it?<span aria-hidden="true">+</span></summary><p>Yes. Cognova Vault keeps every scan, so your brain can be restored to how it was at that scan. Everything learned or experienced since is lost.</p></details>
+<details><summary>Is there anything it can’t do?<span aria-hidden="true">+</span></summary><p>It changes the brain, not the body, and it does not transfer years of experience. <a class="inline-link" href="#limits">See what Synthetic Learning does and doesn’t do.</a></p></details>
 </div>
 </section>
+</div>
+
+<div id="tech-page" data-page="technology" hidden>
+<section class="t-hero" id="technology">
+<canvas class="field-canvas" aria-hidden="true"></canvas>
+<p class="eyebrow">Synthetic Learning · Technology</p>
+<h1>Learning, computed.</h1>
+<p class="t-lead">Synthetic Learning maps the brain’s wiring, computes the changes a new skill requires on neuromorphic hardware, and writes those changes back into the biological brain. Learning becomes a computational process instead of a slow biological one.</p>
+<div class="flow" role="img" aria-label="Your brain is read by the Sync scanner into a wiring map. Cognova Core computes a delta, which Sync writes back. A sealed copy of each map is stored in Cognova Vault.">
+<div class="node"><b>Your brain</b><span>86B neurons · 100T connections</span></div>
+<div class="link"><span class="fwd">read</span><span class="back">write</span></div>
+<div class="node"><b>Sync</b><span>Helmet scanner</span></div>
+<div class="link"><span class="fwd">wiring map</span><span class="back">delta</span></div>
+<div class="node core"><b>Cognova Core</b><span>Mirror · synthesis · verify</span></div>
+<div class="link"><span class="fwd">sealed copy</span></div>
+<div class="node"><b>Vault</b><span>Every scan, sealed</span></div>
+</div>
+</section>
+
+<section class="stats" aria-label="Synthetic Learning specifications">
+<div><strong>86B</strong><span>neurons read in every scan</span></div>
+<div><strong>100T</strong><span>connections, with the strength of each</span></div>
+<div><strong>90B</strong><span>physical artificial neurons in a Core array</span></div>
+<div><strong>1</strong><span>SkillPack per cycle, with a fresh scan</span></div>
+</section>
+
+<section class="section" id="components">
+<p class="eyebrow">Core technologies</p>
+<h2>Five parts. One system.</h2>
+<div class="spec-rows">
+<article class="spec-row"><div class="spec-name"><span>01</span><h3>Synaptic tracers</h3></div><div class="spec-body"><p>Short-lived nanoparticles, given by IV infusion, that bind temporarily to synapses so they can be read and adjusted from outside the skull.</p><ul><li>IV infusion, about 30 minutes</li><li>Bind selectively to synapses</li><li>Report the strength of each connection</li></ul></div></article>
+<article class="spec-row"><div class="spec-name"><span>02</span><h3>Sync scanner</h3></div><div class="spec-body"><p>A helmet-style scanner that reads and writes through the tracers. The same device maps your brain in the morning and applies your new skill in the afternoon.</p><ul><li>Reads and writes</li><li>No surgery, no implant</li><li>In every Cognova Studio</li></ul></div></article>
+<article class="spec-row"><div class="spec-name"><span>03</span><h3>The wiring map</h3></div><div class="spec-body"><p>A complete record of one person’s brain: every neuron, every connection, and the strength of each. It is the input to everything Core does.</p><ul><li>About 86 billion neurons</li><li>About 100 trillion connections</li><li>A sealed copy kept in Vault</li></ul></div></article>
+<article class="spec-row"><div class="spec-name"><span>04</span><h3>Neuromorphic array &amp; the Mirror</h3></div><div class="spec-body"><p>Hardware built from physical artificial neurons and synapses. It reproduces a brain’s structure instead of simulating it as numbers. Loading your wiring map sets every connection to match your own, producing your Mirror.</p><ul><li>Human-brain scale</li><li>One Mirror per Mirror bay</li><li>Erased after every session</li></ul></div></article>
+<article class="spec-row"><div class="spec-name"><span>05</span><h3>The synthesis model</h3></div><div class="spec-body"><p>The specialized AI inside Cognova Core. Given your Mirror and a SkillPack, it computes your delta: the personal set of wiring changes that produces the new skill in your brain.</p><ul><li>One person, one SkillPack</li><li>Every delta is personal</li><li>Tested on the Mirror before writing</li></ul></div></article>
+</div>
+</section>
+
+<section class="stages-sec section" id="stages">
+<p class="eyebrow">The pipeline</p>
+<h2>Seven stages, from scan to skill.</h2>
+<ol class="stage-list">
+<li><span class="n">01</span><h3>Prime</h3><p>An IV infusion of synaptic tracers that bind temporarily to synapses, making them readable and adjustable.</p><em>Studio</em></li>
+<li><span class="n">02</span><h3>Read</h3><p>The Sync scanner maps the brain’s full wiring into a wiring map.</p><em>Studio</em></li>
+<li><span class="n">03</span><h3>Mirror</h3><p>The map is loaded onto Core’s neuromorphic array, reproducing the brain’s structure in physical artificial neurons. A sealed copy of the map goes to Cognova Vault.</p><em class="core">Core</em></li>
+<li><span class="n">04</span><h3>Synthesize</h3><p>Core combines the Mirror with the SkillPack and computes the delta: a personal set of wiring changes.</p><em class="core">Core</em></li>
+<li><span class="n">05</span><h3>Verify</h3><p>Core activates the updated Mirror and tests it against the SkillPack’s benchmark tasks, along with a stability check of existing memory and personality.</p><em class="core">Core</em></li>
+<li><span class="n">06</span><h3>Write</h3><p>The scanner drives the tracers to strengthen or weaken specific synapses. The Mirror is then erased.</p><em>Studio</em></li>
+<li><span class="n">07</span><h3>Consolidate</h3><p>The changes stabilize during normal sleep. Then comes the Certified test.</p><em class="home">Home</em></li>
+</ol>
+</section>
+
+<section class="section" id="safety">
+<p class="eyebrow">Safety</p>
+<h2>Checked before it’s written.</h2>
+<div class="safety-grid">
+<article><h3>Tested on your Mirror</h3><p>Every delta must pass the SkillPack’s benchmark tasks and a stability check of your existing memory and personality before anything is written.</p></article>
+<article><h3>Sealed in Vault</h3><p>Every scan produces a sealed wiring map in Cognova Vault. Only you can authorise its use.</p></article>
+<article><h3>Nothing left in Core</h3><p>Your Mirror is erased at the end of every session. Only the sealed map in Vault remains.</p></article>
+<article><h3>Proven by a test</h3><p>The Certified test confirms the new skill after consolidation, and gives you a certificate employers can check.</p></article>
+</div>
+</section>
+
+<section class="dark section" id="limits">
+<p class="eyebrow">Know what to expect</p>
+<h2>What it does, and what it doesn’t.</h2>
+<ul class="limit-grid">
+<li><strong>Brain, not body</strong><span>Knowledge transfers well. Physical skills transfer poorly, because muscles, reflexes and stamina remain untrained.</span></li>
+<li><strong>Skill, not experience</strong><span>A SkillPack transfers what it specifies. Judgment built over years of practice does not come with it.</span></li>
+<li><strong>One at a time</strong><span>Each cycle integrates one SkillPack. Once a delta is written, your brain no longer matches its map, so the next pack starts with a new scan.</span></li>
+<li><strong>In a Studio</strong><span>Every session requires an infusion and takes place in a Cognova Studio.</span></li>
+<li><strong>Confirmed by test</strong><span>Not every synthesis fully succeeds. The Certified test exists to confirm that it did.</span></li>
+<li><strong>Rollback has a cost</strong><span>Restoring from Vault returns your brain to the time of that scan. Everything learned or experienced since is lost.</span></li>
+</ul>
+</section>
+
+<section class="research section" id="research">
+<p class="eyebrow">Research</p>
+<h2>Built on published science.</h2>
+<p class="lead">Four independent studies made Synthetic Learning possible. Two of our own turned it into a working service. Select a paper to read its finding.</p>
+<div class="papers">
+<details><summary><span>2033</span><b>Synaptic tracers in the living primate brain</b><i>Okafor et al.</i></summary><p>Infused nanoparticles bound selectively to synapses and reported the strength of each under external imaging. <em>Journal of Synaptic Engineering</em>, 4(2).</p></details>
+<details><summary><span>2035</span><b>Whole-brain imaging in a living human</b><i>Lindqvist, Rao et al.</i></summary><p>The first complete wiring map of a living human brain, without surgery. A repeat scan a week later matched closely. <em>Annals of Connectomics</em>, 11(1).</p></details>
+<details><summary><span>2036</span><b>Connectome sufficiency</b><i>Chen et al.</i></summary><p>Wiring maps of 212 volunteers predicted which of 40 skills each held with 91% accuracy: learned abilities live in structure. <em>Annals of Connectomics</em>, 12(3).</p></details>
+<details><summary><span>2037</span><b>A neuromorphic array at human-brain scale</b><i>Tanaka et al.</i></summary><p>90 billion physical artificial neurons that run a full human wiring map. <em>Neuromorphic Systems</em>, 9(4).</p></details>
+<details><summary><span>2039</span><b>Delta synthesis</b><i>Chen, Rao et al. · Cognova</i></summary><p>Computing the wiring changes that produce a target ability. Every delta proved personal. <em>Journal of Synaptic Engineering</em>, 10(1).</p></details>
+<details><summary><span>2040</span><b>First-in-human trial</b><i>Rao, Chen et al. · Cognova</i></summary><p>19 of 24 adults reached conversational proficiency in a new language, with no serious adverse events. <em>Clinical Neurotechnology</em>, 2(1).</p></details>
+</div>
+</section>
+
+<section class="cta section">
+<h2>Ready when you are.</h2>
+<p class="lead">Choose a SkillPack, then book a day at your nearest Cognova Studio.</p>
+<div class="cta-actions"><a class="button dark" href="#store">Browse SkillPacks</a><a class="button line" href="#book">Book a session</a></div>
+</section>
+</div>
 </div>
 <div id="learn-page" class="acct" aria-label="My account" hidden>
 <aside class="acct-side">
@@ -310,4 +399,4 @@
 </div>
 </dialog>
 </div>
-</main><footer><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova Technologies</a><p>Become more.</p><div><span>Singapore</span><span>2045</span></div><a href="#about" data-company-link>About Cognova</a></footer><script src="catalog.js"></script><script src="app.js"></script><script src="learn.js"></script></body></html>
+</main><footer><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova Technologies</a><p>Become more.</p><div><span>Singapore</span><span>2045</span></div><div class="foot-links"><a href="#overview">Overview</a><a href="#technology">Technology</a><a href="#company">Company</a></div></footer><script src="catalog.js"></script><script src="app.js"></script><script src="learn.js"></script></body></html>

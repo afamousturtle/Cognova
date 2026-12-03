@@ -10,10 +10,11 @@ Run `python3 -m http.server 4173 --directory dist` and open http://localhost:417
 
 ## Pages
 
-- **Cognova**: a minimal one-page site: statement, key numbers, the seven-step Synthetic Learning process (with the technology behind it), products, impact, vision and values, Access Initiative, research, leadership, milestones and a short FAQ. Details open on demand.
+- **Overview** (`#overview`): the product page. The hero, key numbers, the eight SkillPack fields with prices, how it works in three beats (Map, Compute, Write), products, impact, the Access Initiative, vision, leadership, milestones and a short FAQ.
+- **Technology** (`#technology`): how Synthetic Learning works. A system diagram, specifications, the five core technologies, the seven-stage pipeline, safety, what it does and doesn't do, and the published research.
 - **My account (Cognova Learn)**: Maya Tan's member dashboard, with a sidebar for Overview (her Spanish SkillPack moving through the seven-step pipeline, with timestamps and results), SkillPacks (the Marketplace, with prices, study time saved and pack details), Sessions (upcoming bookings, a world map of Studios with a route from Singapore, and booking, past sessions), Brain & Vault (an animated wiring map showing the Spanish delta, sealed scans and rollback) and Certificates (viewed online). The account's date is Friday 9 June 2045.
 
-`#account` opens the account page directly; the older `#learn` and `#marketplace` links still work. Header links return to the matching section of the company site.
+A sticky bar under the header switches between Overview and Technology, Apple-style, and its Book a session button opens the booking form. `#account` opens the account page directly, `#store` opens its SkillPacks and `#book` its booking form. The older `#learn` and `#marketplace` links still work.
 
 ## Interactions
 
