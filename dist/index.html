@@ -230,19 +230,18 @@
 
 <h2 class="block-title">Book a session</h2>
 <div class="book">
-<div class="globe-card">
-<div class="globe-wrap"><canvas id="studio-globe" width="800" height="700" tabindex="0" role="img" aria-label="Globe of Cognova Studios. Drag or use the arrow keys to rotate."></canvas><div id="globe-markers"></div></div>
-<div class="studio-chips" id="studio-list" role="group" aria-label="Choose a Studio"></div>
+<div class="map-card">
+<div class="map-head"><div><p class="label">Cognova Studio network</p><h3 id="booking-studio-title">Singapore Studio</h3><p class="map-sub" id="booking-distance"></p></div><div class="studio-chips" id="studio-list" role="group" aria-label="Choose a Studio"></div></div>
+<div class="map-wrap"><svg id="studio-map" viewBox="0 0 1000 386" role="img" aria-label="World map of Cognova Studios"><path id="map-land"/><path id="map-route"/></svg><div id="map-markers"></div></div>
 </div>
 <form class="book-form" id="booking-form">
-<p class="label" id="booking-distance"></p>
-<h3 id="booking-studio-title">Singapore Studio</h3>
+<div class="book-fields">
 <label>SkillPack<select id="booking-pack" required></select></label>
 <label>Session<select id="booking-type"><option>Studio session</option><option>Certified test</option></select></label>
 <label>Date<select id="booking-date" required></select></label>
+</div>
 <fieldset><legend>Time <span id="booking-timezone"></span></legend><div class="slots" id="time-slots"></div></fieldset>
-<button class="btn-dark wide" type="submit">Confirm booking</button>
-<p class="book-msg" id="booking-message" role="status"></p>
+<div class="book-submit"><button class="btn-dark" type="submit">Confirm booking</button><p class="book-msg" id="booking-message" role="status"></p></div>
 </form>
 </div>
 

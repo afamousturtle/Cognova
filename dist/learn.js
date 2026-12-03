@@ -48,7 +48,6 @@ const navButtons = [...document.querySelectorAll('.acct-nav [data-view]')];
 function showView(name) {
   navButtons.forEach(b => b.dataset.view === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('.acct-view').forEach(v => v.hidden = v.dataset.panel !== name);
-  if (name === 'sessions') requestAnimationFrame(drawGlobe);
   if (name === 'vault') startBrain(); else stopBrain();
   window.scrollTo({top: 0, behavior: 'instant'});
 }
@@ -164,7 +163,7 @@ studios.forEach(s => {
   s.distance = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 });
 studios.sort((a, b) => a.distance - b.distance);
-let studio = studios[0], lon = 103.8198, lat = 12, drag = null, chosenTime = '';
+let studio = studios[0], chosenTime = '';
 const times = ['09:00', '10:30', '13:00', '14:30', '16:00'];
 const dates = []; for (let d = 13; d <= 30; d++) dates.push(`2045-06-${String(d).padStart(2, '0')}`);
 const fixed = {id:'CGN-7F3A21C4', studio:'singapore', pack:inProgress, type:'Certified test', date:'2045-06-12', time:'10:30', fixed:true};
@@ -189,15 +188,14 @@ function renderTimes() {
     label.append(input, span); $('time-slots').append(label);
   });
 }
-function chooseStudio(s, rotate = true) {
+function chooseStudio(s) {
   studio = s;
-  if (rotate) { lon = s.lon; lat = Math.max(-25, Math.min(40, s.lat)); }
   $('booking-studio-title').textContent = `${s.city} Studio`;
   $('booking-distance').textContent = s.distance === 0 ? 'Your nearest Studio' : `${s.distance.toLocaleString()} km from Singapore`;
   $('booking-timezone').textContent = s.label;
   document.querySelectorAll('[data-studio]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.studio === s.id)));
   $('booking-message').textContent = '';
-  renderTimes(); drawGlobe();
+  renderTimes(); drawMap();
 }
 studios.forEach(s => {
   const b = document.createElement('button'); b.type = 'button'; b.dataset.studio = s.id; b.textContent = s.city;
@@ -238,28 +236,62 @@ $('booking-form').addEventListener('submit', e => {
   ['2044-11-15', 'Digital Skills', 'Studio session · Singapore']
 ].forEach(([d, t, what]) => { const li = document.createElement('li'); li.innerHTML = `<div><b>${t}</b><br><small>${what}</small></div><span>${dateFormat(d, {day:'numeric', month:'short', year:'numeric'})}</span>`; $('history').append(li); });
 
-/* Globe */
-const continents=[[[-168,72],[-135,70],[-125,58],[-123,48],[-117,32],[-104,23],[-88,16],[-83,9],[-77,8],[-86,23],[-81,25],[-80,33],[-66,46],[-54,53],[-65,61],[-95,73],[-168,72]],[[-81,12],[-66,10],[-49,-2],[-35,-8],[-42,-22],[-53,-34],[-67,-55],[-75,-43],[-80,-10],[-81,12]],[[-54,60],[-42,60],[-20,75],[-35,83],[-60,80],[-54,60]],[[-10,36],[-10,51],[6,56],[20,70],[35,70],[30,56],[43,45],[30,37],[15,38],[-10,36]],[[-17,35],[10,37],[33,31],[43,12],[51,12],[40,-12],[30,-34],[17,-35],[10,-15],[-1,5],[-17,15],[-17,35]],[[30,38],[40,55],[62,70],[110,75],[160,65],[178,53],[145,46],[135,34],[123,23],[108,20],[108,10],[103,1],[98,9],[90,22],[80,8],[72,22],[58,25],[50,13],[43,13],[35,30],[30,38]],[[113,-22],[122,-14],[136,-12],[146,-18],[153,-28],[146,-39],[130,-34],[115,-35],[113,-22]],[[96,5],[105,-5],[118,-9],[130,-8],[140,-6],[149,-8],[141,-2],[130,0],[120,1],[112,5],[105,1],[96,5]],[[130,32],[139,36],[145,44],[141,45],[135,35],[130,32]],[[47,-13],[50,-16],[47,-25],[44,-24],[47,-13]],[[166,-35],[178,-38],[172,-46],[166,-46],[174,-39],[166,-35]]];
-const canvas = $('studio-globe'), ctx = canvas.getContext('2d');
-const W = 800, H = 700, R = 285, CX = W / 2, CY = H / 2;
-function project(lo, la) { const p = radians(la), l = radians(lo - lon), c = radians(lat); return {x: CX + R * Math.cos(p) * Math.sin(l), y: CY - R * (Math.cos(c) * Math.sin(p) - Math.sin(c) * Math.cos(p) * Math.cos(l)), z: Math.sin(c) * Math.sin(p) + Math.cos(c) * Math.cos(p) * Math.cos(l)}; }
-function line(coords, color, width = 1) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); let vis = false; coords.forEach(([a, b]) => { const p = project(a, b); if (p.z > 0) { vis ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); vis = true; } else vis = false; }); ctx.stroke(); }
-function drawGlobe() {
-  if (!ctx || $('studio-globe').offsetParent === null) return;
-  ctx.clearRect(0, 0, W, H);
-  const g = ctx.createRadialGradient(300, 240, 40, CX, CY, R); g.addColorStop(0, '#26262b'); g.addColorStop(1, '#121214');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
-  for (let a = -180; a < 180; a += 30) { const c = []; for (let b = -90; b <= 90; b += 2) c.push([a, b]); line(c, '#ffffff10'); }
-  for (let b = -60; b <= 60; b += 30) { const c = []; for (let a = -180; a <= 180; a += 2) c.push([a, b]); line(c, '#ffffff10'); }
-  continents.forEach(pts => { const d = []; for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, e] = pts[i]; const n = Math.ceil(Math.max(Math.abs(c - a), Math.abs(e - b)) / 2); for (let j = 0; j <= n; j++) d.push([a + (c - a) * j / n, b + (e - b) * j / n]); } line(d, '#ff9a6b99', 1.3); });
-  ctx.strokeStyle = '#ffffff22'; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.stroke();
-  $('globe-markers').replaceChildren();
-  studios.forEach(s => { const p = project(s.lon, s.lat); if (p.z < .04) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'globe-marker' + (s.id === studio.id ? ' active' : ''); b.style.left = `${p.x / W * 100}%`; b.style.top = `${p.y / H * 100}%`; b.textContent = s.city; b.setAttribute('aria-label', `Select ${s.city} Studio`); b.addEventListener('click', () => chooseStudio(s)); $('globe-markers').append(b); });
+/* World map */
+const land = [
+[[-166,68],[-156,71],[-140,70],[-128,70],[-115,68],[-95,72],[-85,70],[-80,63],[-94,59],[-90,57],[-82,52],[-78,55],[-77,60],[-70,59],[-64,60],[-62,55],[-56,52],[-60,47],[-66,45],[-70,42],[-74,40],[-76,37],[-76,35],[-81,31],[-80,26],[-82,26],[-84,30],[-90,30],[-94,29],[-97,26],[-97,21],[-95,18],[-91,19],[-87,21],[-88,16],[-84,15],[-83,10],[-79,9],[-80,7],[-83,8],[-86,12],[-92,14],[-96,16],[-105,20],[-106,23],[-110,24],[-112,29],[-114,31],[-110,23],[-115,30],[-117,33],[-121,35],[-124,40],[-124,46],[-123,49],[-128,51],[-133,55],[-138,59],[-147,61],[-153,58],[-158,56],[-164,55],[-158,59],[-162,60],[-165,63],[-163,66]],
+[[-73,78],[-60,82],[-30,83],[-20,80],[-20,72],[-24,69],[-35,65],[-43,60],[-50,62],[-54,67],[-58,73],[-66,76]],
+[[-80,9],[-75,11],[-72,12],[-64,10],[-60,8],[-52,5],[-50,0],[-44,-2],[-38,-4],[-35,-7],[-37,-12],[-39,-16],[-41,-22],[-48,-26],[-49,-29],[-53,-34],[-58,-35],[-57,-38],[-62,-39],[-65,-42],[-66,-47],[-69,-51],[-68,-55],[-72,-53],[-75,-47],[-73,-40],[-72,-30],[-71,-18],[-76,-14],[-81,-6],[-80,-1],[-79,2],[-77,7]],
+[[-10,36],[-9,39],[-9,43],[-2,43],[-1,46],[-5,48],[-1,49],[2,51],[5,53],[8,54],[9,57],[11,58],[12,56],[14,55],[19,55],[21,57],[24,59],[22,61],[22,65],[17,62],[19,60],[17,57],[14,56],[11,59],[6,58],[5,62],[11,64],[15,68],[20,70],[28,71],[34,69],[41,67],[44,68],[54,69],[60,69],[60,55],[50,46],[48,42],[41,41],[36,41],[29,41],[26,40],[24,37],[22,37],[21,40],[19,42],[16,43],[14,45],[12,44],[16,40],[16,38],[12,38],[13,41],[10,44],[7,43],[3,43],[3,42],[0,39],[-1,37],[-5,36]],
+[[-5,50],[1,51],[2,53],[0,54],[-2,56],[-2,58],[-5,58],[-6,56],[-5,54],[-3,54],[-4,52]],
+[[-10,52],[-6,52],[-6,55],[-8,55],[-10,54]],
+[[-24,64],[-22,66],[-15,66],[-14,64],[-19,63]],
+[[-17,21],[-16,24],[-13,28],[-10,30],[-9,33],[-6,35],[0,36],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[37,22],[39,16],[43,12],[51,12],[48,5],[42,-1],[40,-5],[39,-10],[41,-15],[35,-23],[33,-27],[28,-33],[20,-35],[18,-32],[15,-27],[12,-18],[13,-12],[12,-5],[9,-1],[9,4],[5,6],[-2,5],[-8,4],[-13,8],[-16,12],[-17,15]],
+[[44,-25],[47,-25],[50,-16],[49,-12],[44,-17]],
+[[26,40],[29,41],[36,41],[41,41],[48,42],[50,46],[60,55],[60,69],[69,73],[80,73],[87,75],[100,78],[113,74],[130,72],[142,72],[160,70],[170,70],[180,68],[180,65],[172,61],[163,60],[160,55],[156,51],[160,61],[154,59],[143,59],[137,55],[141,52],[140,48],[135,43],[130,42],[129,36],[126,35],[126,38],[122,40],[121,37],[119,35],[122,31],[120,27],[117,23],[110,21],[108,21],[106,18],[109,13],[107,10],[104,9],[103,10],[100,13],[99,8],[101,3],[104,1],[102,6],[100,8],[98,10],[98,16],[94,17],[92,22],[89,22],[86,20],[80,15],[80,9],[77,8],[73,16],[72,21],[68,23],[62,25],[57,26],[56,24],[59,22],[55,17],[52,16],[45,13],[43,13],[39,21],[35,28],[34,31],[36,36],[30,36],[27,37]],
+[[130,31],[132,34],[136,34],[140,35],[141,38],[142,41],[140,41],[139,38],[136,37],[133,35],[130,33]],
+[[140,42],[145,43],[143,45],[141,45]],
+[[95,5],[98,4],[104,-2],[106,-6],[102,-4],[96,2]],
+[[109,1],[111,2],[116,7],[119,5],[118,1],[116,-4],[111,-3]],
+[[105,-6],[114,-7],[114,-8.5],[106,-7.5]],
+[[119,-5],[120,1],[125,1],[121,-1],[123,-5]],
+[[131,-1],[138,-2],[146,-6],[150,-10],[143,-9],[138,-8],[132,-4]],
+[[120,18],[122,18],[124,13],[126,7],[122,7],[120,14]],
+[[114,-22],[114,-26],[115,-34],[118,-35],[124,-34],[129,-32],[134,-32],[138,-35],[141,-38],[146,-39],[150,-37],[153,-31],[153,-25],[149,-21],[146,-19],[145,-15],[142,-11],[141,-17],[136,-15],[136,-12],[131,-11],[127,-14],[122,-17]],
+[[145,-41],[148,-41],[147,-43.5]],
+[[172,-34],[175,-37],[178,-38],[175,-41],[172,-41],[174,-39]],
+[[172,-41],[174,-42],[171,-45],[167,-46],[169,-44]]
+];
+const MW = 1000, MH = 386, TOP = 83, SPAN = 139;
+const mapX = lo => (lo + 180) / 360 * MW, mapY = la => (TOP - la) / SPAN * MH;
+function inside(lo, la, poly) { let c = false; for (let i = 0, k = poly.length - 1; i < poly.length; k = i++) { const [xi, yi] = poly[i], [xk, yk] = poly[k]; if ((yi > la) !== (yk > la) && lo < (xk - xi) * (la - yi) / (yk - yi) + xi) c = !c; } return c; }
+(() => {
+  let d = ''; const r = 1.55;
+  for (let la = TOP - 1; la > TOP - SPAN; la -= 2) for (let lo = -179; lo < 180; lo += 2) {
+    if (land.some(p => inside(lo, la, p))) { const x = mapX(lo).toFixed(1), y = mapY(la).toFixed(1); d += `M${x} ${y}m-${r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`; }
+  }
+  $('map-land').setAttribute('d', d);
+})();
+const home = studios.find(s => s.id === 'singapore');
+function drawMap() {
+  const route = $('map-route');
+  if (studio === home) route.setAttribute('d', '');
+  else {
+    const x1 = mapX(home.lon), y1 = mapY(home.lat), x2 = mapX(studio.lon), y2 = mapY(studio.lat);
+    const lift = Math.min(150, Math.hypot(x2 - x1, y2 - y1) * .32);
+    route.setAttribute('d', `M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.min(y1, y2) - lift} ${x2} ${y2}`);
+  }
+  $('map-markers').replaceChildren();
+  studios.forEach(s => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'map-pin' + (s === studio ? ' active' : '') + (s === home ? ' home' : '') + (mapX(s.lon) > MW * .78 ? ' flip' : '');
+    b.style.left = `${mapX(s.lon) / MW * 100}%`; b.style.top = `${mapY(s.lat) / MH * 100}%`;
+    b.innerHTML = `<i aria-hidden="true"></i><span>${s.city}</span>`;
+    b.setAttribute('aria-label', `${s.city} Studio${s === home ? ', nearest to you' : ''}`);
+    b.setAttribute('aria-pressed', String(s === studio));
+    b.addEventListener('click', () => chooseStudio(s));
+    $('map-markers').append(b);
+  });
 }
-canvas.addEventListener('pointerdown', e => { if (e.button !== 0) return; drag = {x: e.clientX, y: e.clientY}; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (!drag) return; lon -= (e.clientX - drag.x) * .35; lat = Math.max(-65, Math.min(65, lat + (e.clientY - drag.y) * .25)); drag = {x: e.clientX, y: e.clientY}; drawGlobe(); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, () => drag = null));
-canvas.addEventListener('keydown', e => { const k = {ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10]}[e.key]; if (!k) return; e.preventDefault(); lon += k[0]; lat = Math.max(-65, Math.min(65, lat + k[1])); drawGlobe(); });
 
 /* ---------- Brain & Vault ---------- */
 [
