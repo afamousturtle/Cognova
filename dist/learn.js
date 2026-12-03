@@ -16,14 +16,14 @@ const inProgress = 'pack-8';
 
 /* ---------- SkillPack details by category ---------- */
 const categoryInfo = {
-  'Music & Sound':        {price: 2900, hours: 1500, nights: 4, tasks: 36, art: ['#ffb48c', '#e8582a']},
-  'Languages':            {price: 3400, hours: 1100, nights: 4, tasks: 48, art: ['#ffe2cf', '#ff8a5c']},
-  'Technology':           {price: 2600, hours: 700,  nights: 3, tasks: 40, art: ['#4a4a52', '#0a0a0b']},
-  'Design & Arts':        {price: 2400, hours: 800,  nights: 3, tasks: 32, art: ['#ffd9c7', '#c94a20']},
-  'Science & Research':   {price: 3100, hours: 1200, nights: 4, tasks: 44, art: ['#e4e7ec', '#6d7380']},
-  'Business & Enterprise':{price: 2200, hours: 500,  nights: 3, tasks: 30, art: ['#ece6dc', '#9b8f7e']},
-  'Foundation Catalog':   {price: 890,  hours: 300,  nights: 2, tasks: 24, art: ['#fff1e8', '#f2a47f']},
-  'Craft & Making':       {price: 2100, hours: 900,  nights: 3, tasks: 28, art: ['#efd9c4', '#a8673f']}
+  'Music & Sound':        {price: 2900, hours: 1500, nights: 4, tasks: 36, art: ['#a99bff', '#5b4bff']},
+  'Languages':            {price: 3400, hours: 1100, nights: 4, tasks: 48, art: ['#c8f3ff', '#4aa8ff']},
+  'Technology':           {price: 2600, hours: 700,  nights: 3, tasks: 40, art: ['#3a3f5c', '#06070d']},
+  'Design & Arts':        {price: 2400, hours: 800,  nights: 3, tasks: 32, art: ['#e2dcff', '#7a3cff']},
+  'Science & Research':   {price: 3100, hours: 1200, nights: 4, tasks: 44, art: ['#e3e7f2', '#5f6a8a']},
+  'Business & Enterprise':{price: 2200, hours: 500,  nights: 3, tasks: 30, art: ['#e6e8ef', '#8a90a6']},
+  'Foundation Catalog':   {price: 890,  hours: 300,  nights: 2, tasks: 24, art: ['#eef2ff', '#9fb2ff']},
+  'Craft & Making':       {price: 2100, hours: 900,  nights: 3, tasks: 28, art: ['#d4f3ee', '#2f8f88']}
 };
 const hourOverrides = {'pack-7': 2200, 'pack-9': 2200, 'pack-11': 2200, 'pack-13': 600, 'pack-16': 1000};
 const physical = new Set(['pack-1', 'pack-4', 'pack-6', 'pack-12', 'pack-43', 'pack-44', 'pack-45', 'pack-46', 'pack-47', 'pack-48']);
@@ -328,9 +328,9 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 function drawBrain() {
   bx.clearRect(0, 0, BW, BH);
   bx.lineWidth = 1;
-  edges.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; bx.strokeStyle = a.delta && b.delta ? '#e8582a66' : '#ffffff17'; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); });
-  nodes.forEach(n => { bx.fillStyle = n.delta ? `rgba(255,${120 + 40 * Math.sin(t / 20 + n.x)},80,0.95)` : '#9a9aa4'; bx.beginPath(); bx.arc(n.x, n.y, n.delta ? 2.2 : 1.3, 0, Math.PI * 2); bx.fill(); });
-  pulses.forEach(p => { const [i, j] = edges[p.e], a = nodes[i], b = nodes[j]; const x = a.x + (b.x - a.x) * p.k, y = a.y + (b.y - a.y) * p.k; bx.fillStyle = a.delta ? '#ffd0b8' : '#ffffffcc'; bx.beginPath(); bx.arc(x, y, 2, 0, Math.PI * 2); bx.fill(); });
+  edges.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; bx.strokeStyle = a.delta && b.delta ? '#7cdcff66' : '#ffffff17'; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); });
+  nodes.forEach(n => { bx.fillStyle = n.delta ? `rgba(${110 + 40 * Math.sin(t / 20 + n.x)},220,255,0.95)` : '#9a9aa4'; bx.beginPath(); bx.arc(n.x, n.y, n.delta ? 2.2 : 1.3, 0, Math.PI * 2); bx.fill(); });
+  pulses.forEach(p => { const [i, j] = edges[p.e], a = nodes[i], b = nodes[j]; const x = a.x + (b.x - a.x) * p.k, y = a.y + (b.y - a.y) * p.k; bx.fillStyle = a.delta ? '#d8f6ff' : '#ffffffcc'; bx.beginPath(); bx.arc(x, y, 2, 0, Math.PI * 2); bx.fill(); });
 }
 function frame() {
   t++;
