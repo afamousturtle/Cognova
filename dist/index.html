@@ -158,11 +158,155 @@
 </div>
 </section>
 </div>
-<div id="learn-page" class="marketplace-page learn-page" aria-label="My account" hidden>
-<section class="learn-heading"><div><a class="back-link" href="#home">← Cognova</a><p class="eyebrow">My account · Cognova Learn</p><h1>Welcome back, Maya.</h1><p>Your SkillPacks, Studio sessions, and certificates.</p></div><div class="learn-profile"><span class="avatar">MT</span><div><strong>Maya Tan</strong><span>Singapore · Member since 2043</span></div></div></section>
-<section class="learn-overview"><div><span>SkillPacks selected</span><strong id="overview-packs">0</strong></div><div><span>Upcoming appointments</span><strong id="overview-bookings">0</strong></div><div><span>Certificates earned</span><strong>3</strong></div><div><span>Your location</span><strong class="location-value">Singapore</strong></div></section>
-<div class="learn-nav" role="tablist" aria-label="Cognova Learn sections"><button role="tab" id="learn-tab-browse" aria-controls="learn-browse" aria-selected="true" tabindex="0">Browse SkillPacks</button><button role="tab" id="learn-tab-studios" aria-controls="learn-studios" aria-selected="false" tabindex="-1">Book a Studio</button><button role="tab" id="learn-tab-certificates" aria-controls="learn-certificates" aria-selected="false" tabindex="-1">My certificates</button></div>
-<div id="learn-browse" role="tabpanel" aria-labelledby="learn-tab-browse"><section class="market-content"><div class="market-toolbar"><label class="search-label">Browse SkillPacks<input id="pack-search" type="search" placeholder="Search skills, abilities, or topics…"></label><button class="selection-toggle" id="selection-filter" aria-pressed="false">Selected <span id="selected-count">0</span></button></div><div class="market-categories" role="group" aria-label="SkillPack categories"></div><div class="market-status"><p id="result-count" role="status"></p><label>Sort by <select id="pack-sort"><option value="curated">Curated</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></label></div><div class="market-grid" id="pack-grid"></div><div class="empty-state" hidden><h2>No <span class="heading-ending">matching SkillPacks</span></h2><p>Try a different search or category.</p><button id="clear-filters">Clear filters</button></div><p class="market-footnote">Third-party SkillPacks are reviewed by Cognova before listing. One price per pack, covering the full pipeline from scan to write.</p></section></div>
-<section id="learn-studios" class="learn-section" role="tabpanel" aria-labelledby="learn-tab-studios" hidden><div class="section-heading"><div><p class="eyebrow">Cognova Studio</p><h2>Your next session.</h2></div><p>Choose any Cognova Studio worldwide. Singapore is your nearest Studio.</p></div><div class="studio-layout"><div class="globe-panel"><div class="globe-header"><span>Cognova Studio network</span><span id="studio-network-count"></span></div><div class="globe-wrap"><canvas id="studio-globe" width="800" height="700" tabindex="0" role="img" aria-label="Interactive globe of Cognova Studios. Drag or use left and right arrow keys to rotate. All Studios are also available in the list below."></canvas><div id="globe-markers"></div></div><div class="globe-tools"><span>Drag to rotate · Select a Studio</span><button id="nearest-studio">Locate Singapore</button></div><div class="studio-list" id="studio-list" role="group" aria-label="Choose a Studio"></div></div><form class="booking-form" id="booking-form"><p class="eyebrow">Book an appointment</p><h3 id="booking-studio-title">Singapore Studio</h3><p id="booking-studio-distance"></p><p class="booking-demo-note">A Studio session runs the full pipeline, from scan to write. Book your Certified test after consolidation.</p><label>SkillPack<select id="booking-pack" required></select></label><label>Session<select id="booking-type"><option>Studio session</option><option>Certified test</option></select></label><label>Date<select id="booking-date" required></select></label><fieldset><legend>Available times <span id="booking-timezone"></span></legend><div class="time-slots" id="time-slots"></div></fieldset><p class="booking-message" id="booking-message" role="status"></p><button class="learn-primary" type="submit">Confirm appointment</button><p class="form-note">Please arrive 30 minutes early for your pre-infusion check-in.</p></form></div><div class="appointments-heading"><h3>My appointments</h3><span>Upcoming sessions</span></div><div id="appointments-list" aria-live="polite"></div></section>
-<section id="learn-certificates" class="learn-section" role="tabpanel" aria-labelledby="learn-tab-certificates" hidden><div class="section-heading"><div><p class="eyebrow">Cognova Certified</p><h2>Your certificates.</h2></div><p>The test after consolidation and the credential it issues.</p></div><div class="certificate-grid" id="certificate-grid"></div><p class="certificate-footnote">Select a certificate to view it. Each one carries a unique ID that employers can check with Cognova Certified.</p></section>
-</div></main><footer><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova Technologies</a><p>Become more.</p><div><span>Singapore</span><span>2045</span></div><a href="#about" data-company-link>About Cognova</a></footer><script src="catalog.js"></script><script src="app.js"></script><script src="learn.js"></script></body></html>
+<div id="learn-page" class="acct" aria-label="My account" hidden>
+<aside class="acct-side">
+<div class="acct-profile"><span class="avatar avatar-lg" aria-hidden="true">MT</span><div><strong>Maya Tan</strong><span>Member since 2043 · Singapore</span></div></div>
+<nav class="acct-nav" aria-label="Account">
+<button type="button" data-view="overview" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>Overview</button>
+<button type="button" data-view="packs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6z"/><path d="M3 6l7 3.5L17 6M10 9.5v8"/></svg>SkillPacks</button>
+<button type="button" data-view="sessions"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>Sessions</button>
+<button type="button" data-view="vault"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="3"/><path d="M10 2.5v4M10 13.5v4M2.5 10h4M13.5 10h4"/></svg>Brain &amp; Vault</button>
+<button type="button" data-view="certificates"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="5"/><path d="m7 12-1.5 6L10 16l4.5 2L13 12"/></svg>Certificates</button>
+</nav>
+<div class="acct-side-foot"><a href="#home">← Back to cognova</a></div>
+</aside>
+
+<div class="acct-main">
+
+<section class="acct-view" data-panel="overview">
+<div class="acct-head"><div><p class="acct-date">Friday, 9 June 2045</p><h1>Good morning, Maya.</h1></div></div>
+
+<article class="journey">
+<div class="journey-top">
+<div><p class="label">In progress</p><h2>Spanish</h2><p class="journey-sub">Languages · Cognova · Singapore Studio, 6 June 2045</p></div>
+<div class="journey-status"><span class="pulse" aria-hidden="true"></span>Consolidating · night 3 of 4</div>
+</div>
+<ol class="pipeline" id="pipeline"></ol>
+<div class="journey-next">
+<div><p class="label">Next</p><strong>Certified test · Monday 12 June, 10:30</strong><span>Singapore Studio · about 90 minutes</span></div>
+<button type="button" class="btn-dark" data-goto="sessions">View booking</button>
+</div>
+</article>
+
+<div class="tiles">
+<div class="tile"><span>SkillPacks learned</span><strong>3</strong><small>Spanish will be your fourth</small></div>
+<div class="tile"><span>Study time saved</span><strong>≈ 3,100 h</strong><small>versus conventional learning</small></div>
+<div class="tile"><span>Wiring maps in Vault</span><strong>5</strong><small>Sealed · last scan 6 June</small></div>
+</div>
+
+<div class="two">
+<article class="panel">
+<p class="label">Tonight</p>
+<h3>Consolidation night 4</h3>
+<ul class="checks">
+<li>Sleep as you normally would. Seven hours or more helps changes settle.</li>
+<li>Mild vivid dreams are common during consolidation.</li>
+<li>Speaking or reading Spanish is fine, but not required.</li>
+</ul>
+</article>
+<article class="panel">
+<p class="label">Suggested for you</p>
+<h3>Continue your path</h3>
+<div class="suggest" id="suggest"></div>
+</article>
+</div>
+</section>
+
+<section class="acct-view" data-panel="packs" hidden>
+<div class="acct-head"><div><p class="acct-date">Marketplace</p><h1>SkillPacks</h1></div><p class="acct-head-note">Every pack covers the full pipeline, from scan to write. Third-party packs are reviewed by Cognova before listing.</p></div>
+<div class="pack-tools">
+<label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg><input id="pack-search" type="search" placeholder="Search SkillPacks" aria-label="Search SkillPacks"></label>
+<div class="chips" id="pack-categories" role="group" aria-label="Categories"></div>
+</div>
+<p class="count" id="pack-count" role="status"></p>
+<div class="pack-grid" id="pack-grid"></div>
+<p class="empty" id="pack-empty" hidden>No SkillPacks match your search.</p>
+</section>
+
+<section class="acct-view" data-panel="sessions" hidden>
+<div class="acct-head"><div><p class="acct-date">Cognova Studio</p><h1>Sessions</h1></div></div>
+<h2 class="block-title">Upcoming</h2>
+<div id="upcoming"></div>
+
+<h2 class="block-title">Book a session</h2>
+<div class="book">
+<div class="globe-card">
+<div class="globe-wrap"><canvas id="studio-globe" width="800" height="700" tabindex="0" role="img" aria-label="Globe of Cognova Studios. Drag or use the arrow keys to rotate."></canvas><div id="globe-markers"></div></div>
+<div class="studio-chips" id="studio-list" role="group" aria-label="Choose a Studio"></div>
+</div>
+<form class="book-form" id="booking-form">
+<p class="label" id="booking-distance"></p>
+<h3 id="booking-studio-title">Singapore Studio</h3>
+<label>SkillPack<select id="booking-pack" required></select></label>
+<label>Session<select id="booking-type"><option>Studio session</option><option>Certified test</option></select></label>
+<label>Date<select id="booking-date" required></select></label>
+<fieldset><legend>Time <span id="booking-timezone"></span></legend><div class="slots" id="time-slots"></div></fieldset>
+<button class="btn-dark wide" type="submit">Confirm booking</button>
+<p class="book-msg" id="booking-message" role="status"></p>
+</form>
+</div>
+
+<div class="two">
+<article class="panel">
+<p class="label">Before a Studio session</p>
+<h3>Plan for most of a day</h3>
+<ul class="checks">
+<li>Arrive 30 minutes early for check-in and a short health screen.</li>
+<li>Bring photo ID. Remove metal jewellery before the Sync scan.</li>
+<li>Eat normally. The tracer infusion takes about 30 minutes.</li>
+<li>You can go home the same day. Consolidation happens while you sleep.</li>
+</ul>
+</article>
+<article class="panel">
+<p class="label">History</p>
+<h3>Past sessions</h3>
+<ul class="history" id="history"></ul>
+</article>
+</div>
+</section>
+
+<section class="acct-view" data-panel="vault" hidden>
+<div class="acct-head"><div><p class="acct-date">Cognova Vault</p><h1>Brain &amp; Vault</h1></div><p class="acct-head-note">Every scan produces a sealed wiring map, stored in Cognova Vault. Only you can authorise its use.</p></div>
+<article class="brain-card">
+<div class="brain-canvas"><canvas id="brain" width="900" height="560" role="img" aria-label="Visualisation of Maya's wiring map from 6 June 2045, with the synapses changed by the Spanish delta highlighted."></canvas></div>
+<div class="brain-info">
+<p class="label">Latest wiring map</p>
+<h3>6 June 2045 · Singapore</h3>
+<dl class="facts">
+<div><dt>Neurons</dt><dd>86.2 billion</dd></div>
+<div><dt>Connections</dt><dd>101.4 trillion</dd></div>
+<div><dt>Spanish delta</dt><dd>3.1 million changes</dd></div>
+<div><dt>Status</dt><dd class="ok">Sealed</dd></div>
+</dl>
+<p class="legend"><span class="dot dot-a"></span>Wiring map <span class="dot dot-b"></span>Changed by the Spanish delta</p>
+</div>
+</article>
+<h2 class="block-title">Sealed wiring maps</h2>
+<div class="table" id="maps" role="table" aria-label="Sealed wiring maps"></div>
+<article class="panel rollback">
+<div><p class="label">Rollback</p><h3>Restore an earlier wiring map</h3><p>Restoring returns your brain to its state at the time of that scan. Everything learned or experienced since is lost. Restores take place in a Studio, after a consultation with a Cognova clinician.</p></div>
+<button type="button" class="btn-line" id="consult">Request a consultation</button>
+</article>
+<p class="book-msg" id="consult-msg" role="status"></p>
+</section>
+
+<section class="acct-view" data-panel="certificates" hidden>
+<div class="acct-head"><div><p class="acct-date">Cognova Certified</p><h1>Certificates</h1></div><p class="acct-head-note">Select a certificate to view it. Employers can check any certificate ID with Cognova Certified.</p></div>
+<div class="certificate-grid" id="certificate-grid"></div>
+</section>
+</div>
+
+<dialog class="pack-dialog" id="pack-dialog" aria-labelledby="pd-title">
+<button class="cert-close" type="button" id="pd-close" aria-label="Close">×</button>
+<div class="pd-art" id="pd-art" aria-hidden="true"></div>
+<div class="pd-body">
+<p class="label" id="pd-meta"></p>
+<h2 id="pd-title"></h2>
+<p class="pd-desc" id="pd-desc"></p>
+<dl class="facts" id="pd-facts"></dl>
+<p class="pd-note" id="pd-note"></p>
+<div class="pd-actions"><button type="button" class="btn-dark" id="pd-book">Book a session</button><button type="button" class="btn-line" id="pd-save">Save to my plan</button></div>
+</div>
+</dialog>
+</div>
+</main><footer><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>Cognova Technologies</a><p>Become more.</p><div><span>Singapore</span><span>2045</span></div><a href="#about" data-company-link>About Cognova</a></footer><script src="catalog.js"></script><script src="app.js"></script><script src="learn.js"></script></body></html>

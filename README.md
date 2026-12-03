@@ -11,7 +11,7 @@ Run `python3 -m http.server 4173 --directory dist` and open http://localhost:417
 ## Pages
 
 - **Cognova**: a minimal one-page site: statement, key numbers, the seven-step Synthetic Learning process (with the technology behind it), products, impact, vision and values, Access Initiative, research, leadership, milestones and a short FAQ. Details open on demand.
-- **My account (Cognova Learn)**: the member's account page, with 48 SkillPacks to browse and select, the Cognova Studio network on an interactive globe with booking and cancellation, and Cognova Certified certificates that open in a full-size online view. The nearest Studio is chosen by great-circle distance from the member's location.
+- **My account (Cognova Learn)**: Maya Tan's member dashboard, with a sidebar for Overview (her Spanish SkillPack moving through the seven-step pipeline, with timestamps and results), SkillPacks (the Marketplace, with prices, study time saved and pack details), Sessions (upcoming bookings, Studio globe and booking, past sessions), Brain & Vault (an animated wiring map showing the Spanish delta, sealed scans and rollback) and Certificates (viewed online). The account's date is Friday 9 June 2045.
 
 `#account` opens the account page directly; the older `#learn` and `#marketplace` links still work. Header links return to the matching section of the company site.
 
@@ -23,9 +23,9 @@ The Product Ecosystem tabs support mouse, touch and keyboard navigation (Left, R
 
 - `dist/index.html`: page content and structure
 - `dist/style.css`: responsive styling and CSS 3D geometry
-- `dist/app.js`: main tabs, product tabs, SkillPack browsing and pointer interaction
+- `dist/app.js`: page switching, product tabs and pointer interaction
 - `dist/catalog.js`: SkillPack catalog
-- `dist/learn.js`: Cognova Learn tabs, Studio globe, bookings and the online certificate viewer
+- `dist/learn.js`: the account dashboard: pipeline, SkillPack store, bookings and globe, wiring-map animation and certificates
 - `dist/assets/`: logo and leadership portraits
 
 Fonts load from Google Fonts with local fallbacks. Selections and bookings are kept in the browser's local storage.
