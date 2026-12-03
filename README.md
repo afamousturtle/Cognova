@@ -9,9 +9,9 @@ Run `python3 -m http.server 4173 --directory dist` and open http://localhost:417
 ## Main pages
 
 - Cognova: the company introduction, ecosystem, mission, Access Initiative, people, timeline and business model.
-- Marketplace: 48 illustrative SkillPacks across eight categories, with search, category filtering, sorting and device-local selection. No checkout or booking is performed.
+- Cognova Learn: simulated personal center with 48 illustrative SkillPacks, an interactive Studio globe, demo booking and cancellation, and three downloadable demo certificates. The profile assumes Singapore; Singapore is selected as the nearest Studio using great-circle distances. The eight Studio locations, appointment slots and personal records are illustrative. Bookings are browser-local and do not reserve clinical services.
 
-Main tabs support arrow keys, Home and End. `#marketplace` opens the Marketplace directly.
+Main tabs support arrow keys, Home and End. `#learn` opens Cognova Learn directly; the previous `#marketplace` link remains compatible.
 
 ## Interactions
 
@@ -23,9 +23,14 @@ Product Ecosystem tabs support mouse, touch and keyboard navigation (Left, Right
 - `dist/style.css`: responsive styling and CSS 3D geometry
 - `dist/app.js`: main tabs, product tabs, marketplace controls and pointer interaction
 - `dist/catalog.js`: illustrative SkillPack catalog
+- `dist/learn.js`: personal center tabs, globe, demo booking and certificate exports
 
 Fonts load from Google Fonts with local fallbacks. The website does not process purchases, bookings or clinical information.
 
 ## Deployment
 
 The existing `.github/workflows/pages.yml` publishes `dist` to GitHub Pages when pushed to `main` or manually run. Resource paths support repository subpath hosting.
+
+## Demo state
+
+The profile is Maya Tan in Singapore. Appointment dates are June 12–25, 2045, within the fictional setting. Studio-local time zones are shown alongside slots and confirmations. Local storage preserves selections and simulated bookings; booked slots are disabled until cancellation. Certificates carry explicit demo labels, including exported SVG documents. The globe uses coarse, hand-authored geographic outlines and is not a navigation map.

@@ -57,7 +57,7 @@ siteTabs.forEach((tab, index) => {
   });
 });
 function syncPage() {
-  openPage(location.hash === '#marketplace' ? 'marketplace' : 'company', false);
+  openPage(['#learn', '#marketplace'].includes(location.hash) ? 'learn' : 'company', false);
 }
 window.addEventListener('hashchange', syncPage);
 document.querySelectorAll('[data-company-link]').forEach(link => link.addEventListener('click', () => openPage('company', false)));
@@ -111,6 +111,8 @@ function renderCatalog() {
   });
   document.getElementById('result-count').textContent = `${results.length} illustrative SkillPacks`;
   document.getElementById('selected-count').textContent = selected.size;
+  document.getElementById('overview-packs').textContent = selected.size;
+  window.dispatchEvent(new Event('cognova-selection-change'));
   document.querySelector('.empty-state').hidden = results.length > 0;
 }
 search.addEventListener('input', renderCatalog); sort.addEventListener('change', renderCatalog);
