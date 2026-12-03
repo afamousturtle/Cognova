@@ -1,22 +1,126 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const tech=[['COGNOVA SYNC + VAULT','A digital reflection of your mind.','Cognova Sync translates your current mind into a digital model. Before anything changes, Cognova Vault stores an encrypted backup.'],['COGNOVA CORE + SKILLPACK','New knowledge. Your cognitive blueprint.','Our supercomputer models the learning process, integrating your chosen SkillPack into your existing cognitive structures to create an updated mind model.'],['COGNOVA SYNC + CERTIFIED','Bring your new abilities into the world.','Cognova Sync writes the updated cognitive structures back to your brain. Knowledge tests and practical assessments then verify your new skills.']];
-$$('[data-step]').forEach((b,i)=>{b.onclick=()=>{ $$('[data-step]').forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.querySelector('.plus').textContent=n===i?'−':'＋'});$('#tech-label').textContent=tech[i][0];$('#tech-title').textContent=tech[i][1];$('#tech-desc').textContent=tech[i][2];$('.tech-art').dataset.stage=i};b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();let n=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:2))%3;$$('[data-step]')[n].focus();$$('[data-step]')[n].click()}}});
-$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});$$('.pack-card').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)});
-const eco=[['THE LEARNING ECOSYSTEM','Cognova Learn','Your starting point for something new. Discover standardized SkillPacks and explore a marketplace of knowledge from third-party learning providers.'],['COGNITIVE INFRASTRUCTURE','Cognova Sync','The bridge between biology and computation. Sync uploads your current mind state and guides the neural integration of your updated cognitive model.'],['COGNITIVE INFRASTRUCTURE','Cognova Core','The computational engine of Synthetic Learning. Core simulates learning and synthesizes new knowledge with each person’s existing cognitive structures.'],['COGNITIVE INFRASTRUCTURE','Cognova Vault','An independent backup of your mind before synthesis. Vault encrypts and stores your original digital mind model.'],['APPLICATIONS & SERVICES','Cognova Certified','Ability, demonstrated. Knowledge tests and practical assessments validate learning outcomes before awarding professional certification.'],['APPLICATIONS & SERVICES','Cognova Enterprise','A new approach to workforce development. Professional SkillPacks and competency assessment help organizations build their teams’ capabilities.']];
-$$('[data-eco]').forEach((b,i)=>b.onclick=()=>{$$('[data-eco]').forEach(x=>x.classList.toggle('active',x===b));$('#eco-type').textContent=eco[i][0];$('#eco-title').textContent=eco[i][1];$('#eco-desc').textContent=eco[i][2]});
-$('#values-button').onclick=()=>{let v=$('.values');v.hidden=!v.hidden;$('#values-button').setAttribute('aria-expanded',!v.hidden);$('#values-button span').textContent=v.hidden?'＋':'−'};$('#values-button').setAttribute('aria-expanded','false');
-$('.menu').onclick=()=>{let open=$('nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',open);$('.menu').setAttribute('aria-label',open?'Close navigation':'Open navigation')};$$('nav a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false')});
-const journey=[['◇','Choose your SkillPack','Start with a capability you want to develop. Each SkillPack defines the target knowledge, skills, and competency standards.'],['◌','Create your digital mind model','Cognova Sync translates your current mind state into a computable digital model. Your own cognitive structure is the starting point.'],['◈','Back up with Cognova Vault','Your original digital mind is encrypted and backed up independently before synthesis begins.'],['✳','Synthesize with Cognova Core','Core models the learning process and integrates your chosen SkillPack into your digital mind, computing the changes specific to you.'],['◎','Integrate through Cognova Sync','Your updated model becomes a personalized neural writing plan. Sync guides the corresponding structural and functional changes in your biological brain.'],['✧','Demonstrate your new abilities','Complete knowledge tests and practical assessments. Cognova Certified awards certification when you meet the relevant competency standards.']];let current=0;
-journey.forEach((s,i)=>{let b=document.createElement('button');b.setAttribute('aria-label',s[1]);b.onclick=()=>{current=i;renderJourney()};$('.journey-progress').append(b)});
-function renderJourney(){let s=journey[current];$('#journey-symbol').textContent=s[0];$('#journey-heading').textContent=s[1];$('#journey-description').textContent=s[2];$('#journey-count').textContent=`${current+1} of ${journey.length}`;$('#journey-back').disabled=current===0;$('#journey-next').textContent=current===5?'Finish exploring':'Continue';$$('.journey-progress button').forEach((b,i)=>{b.classList.toggle('active',i<=current);b.setAttribute('aria-current',i===current?'step':'false')})}
-function openJourney(name){current=0;$('#journey-title').textContent=name;renderJourney();$('#journey-dialog').showModal()}
-$$('[data-pack]').forEach(b=>b.onclick=()=>openJourney(b.dataset.pack));$('#start-journey').onclick=()=>openJourney($('#goal').value);$('.close-dialog').onclick=()=>$('#journey-dialog').close();$('#journey-back').onclick=()=>{if(current>0){current--;renderJourney()}};$('#journey-next').onclick=()=>{if(current===5)$('#journey-dialog').close();else{current++;renderJourney()}};$('#journey-dialog').onclick=e=>{if(e.target===$('#journey-dialog')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
-// A rotating point cloud forms a two-lobed neural sculpture. All drawing is local.
-const canvas=$('#neural'),ctx=canvas.getContext('2d');let width=0,height=0,points=[],edges=[],rotation=0,pointer={x:0,y:0},paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
-let seed=82;function rand(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
-for(let i=0;i<1150;i++){let y=rand()*2-1,angle=rand()*Math.PI*2,r=Math.sqrt(1-y*y),x=Math.cos(angle)*r,z=Math.sin(angle)*r;let wrinkle=1+.035*Math.sin(angle*18+y*20)+.02*Math.cos(y*35);let split=.09*Math.tanh(x*15);points.push({x:(x*.88+split)*wrinkle,y:y*1.04*wrinkle,z:z*.75*wrinkle,light:rand()})}
-for(let i=0;i<points.length;i++){let nearest=[];for(let j=i+1;j<points.length;j++){let a=points[i],b=points[j],d=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;if(d<.026)nearest.push([j,d])}nearest.sort((a,b)=>a[1]-b[1]);nearest.slice(0,3).forEach(n=>edges.push([i,n[0]]))}
-function resize(){let box=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);width=box.width;height=box.height;canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(paused)draw()}
-function draw(){ctx.clearRect(0,0,width,height);let scale=Math.min(width*.39,height*.36),a=rotation+pointer.x*.32-.4,b=pointer.y*.15-.12,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);const projected=points.map(p=>{let x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y*cb-z*sb;z=p.y*sb+z*cb;let perspective=3.5/(3.5-z);return{x:width*.52+x*scale*perspective,y:height*.47+y*scale*perspective,z,light:p.light}});let glow=ctx.createRadialGradient(width*.52,height*.47,20,width*.52,height*.47,scale*1.3);glow.addColorStop(0,'rgba(136,109,175,.12)');glow.addColorStop(1,'rgba(136,109,175,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);for(let [i,j]of edges){let p=projected[i],q=projected[j],opacity=.06+(p.z+1)*.13;ctx.strokeStyle=`rgba(93,67,130,${opacity})`;ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}projected.sort((a,b)=>a.z-b.z).forEach(p=>{ctx.beginPath();ctx.fillStyle=`rgba(91,64,129,${.25+(p.z+1)*.31})`;ctx.arc(p.x,p.y,Math.max(.45,(p.z+1.6)*.76),0,Math.PI*2);ctx.fill();if(p.light>.987&&p.z>0){ctx.beginPath();ctx.fillStyle='#f7f9ed';ctx.arc(p.x,p.y,2.3,0,Math.PI*2);ctx.fill()}})}
-function animate(){if(!paused&&visible){rotation+=.002;draw()}requestAnimationFrame(animate)}
-canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=(e.clientY-r.top)/r.height-.5;if(paused)draw()});canvas.addEventListener('pointerleave',()=>{pointer={x:0,y:0};if(paused)draw()});function motionLabel(){$('.motion-toggle').textContent=paused?'▷':'Ⅱ';$('.motion-toggle').setAttribute('aria-label',paused?'Play animation':'Pause animation');$('.motion-toggle').setAttribute('aria-pressed',paused)}$('.motion-toggle').onclick=()=>{paused=!paused;motionLabel()};motionLabel();new ResizeObserver(resize).observe(canvas);new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);resize();draw();animate();$('#year').textContent=new Date().getFullYear();
+const tabs = [...document.querySelectorAll('.ecosystem-tabs [role="tab"]')];
+function selectTab(tab) {
+  tabs.forEach(item => {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault(); selectTab(tabs[next]); tabs[next].focus();
+  });
+});
+const instrument = document.querySelector('.instrument');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+instrument.addEventListener('pointermove', event => {
+  if (reducedMotion.matches || event.pointerType === 'touch') return;
+  const bounds = instrument.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  instrument.style.setProperty('--rx', `${57 + y * 14}deg`);
+  instrument.style.setProperty('--rz', `${-33 + x * 20}deg`);
+});
+instrument.addEventListener('pointerleave', () => {
+  instrument.style.removeProperty('--rx'); instrument.style.removeProperty('--rz');
+});
+
+const siteTabs = [...document.querySelectorAll('.site-tabs [role="tab"]')];
+function openPage(name, updateHash = true) {
+  const active = siteTabs.find(t => t.dataset.page === name) || siteTabs[0];
+  siteTabs.forEach(tab => {
+    const selected = tab === active;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  });
+  if (updateHash) history.replaceState(null, '', active.dataset.page === 'company' ? '#home' : `#${active.dataset.page}`);
+}
+siteTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => { openPage(tab.dataset.page); window.scrollTo({top: 0, behavior: 'instant'}); });
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % siteTabs.length;
+    if (event.key === 'ArrowLeft') next = (index - 1 + siteTabs.length) % siteTabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = siteTabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault(); openPage(siteTabs[next].dataset.page); siteTabs[next].focus();
+  });
+});
+function syncPage() {
+  openPage(['debate', 'marketplace'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'company', false);
+}
+window.addEventListener('hashchange', syncPage);
+document.querySelectorAll('[data-company-link]').forEach(link => link.addEventListener('click', () => openPage('company', false)));
+syncPage();
+
+const catalog = window.COGNOVA_CATALOG;
+let selected = new Set();
+try { const saved = JSON.parse(localStorage.getItem('cognova-selected-packs') || '[]'); if (Array.isArray(saved)) selected = new Set(saved.filter(id => catalog.some(pack => pack.id === id))); } catch {}
+let category = 'All SkillPacks', selectedOnly = false;
+const search = document.getElementById('pack-search');
+const sort = document.getElementById('pack-sort');
+const grid = document.getElementById('pack-grid');
+const categories = ['All SkillPacks', ...new Set(catalog.map(pack => pack.category))];
+const categoryGroup = document.querySelector('.market-categories');
+categories.forEach(name => {
+  const button = document.createElement('button');
+  button.textContent = name; button.setAttribute('aria-pressed', String(name === category));
+  button.addEventListener('click', () => {
+    category = name;
+    [...categoryGroup.children].forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    renderCatalog();
+  });
+  categoryGroup.append(button);
+});
+function renderCatalog() {
+  const query = search.value.toLowerCase().trim();
+  let results = catalog.filter(pack => (category === 'All SkillPacks' || pack.category === category) && (!selectedOnly || selected.has(pack.id)) && `${pack.title} ${pack.description} ${pack.category}`.toLowerCase().includes(query));
+  if (sort.value !== 'curated') results.sort((a,b) => sort.value === 'az' ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
+  grid.replaceChildren();
+  results.forEach(pack => {
+    const card = document.createElement('article'); card.className = 'market-card';
+    card.dataset.category = String(categories.indexOf(pack.category) % 4);
+    const art = document.createElement('div'); art.className = 'pack-art'; art.setAttribute('aria-hidden','true');
+    for (let i = 0; i < 3; i++) art.append(document.createElement('i'));
+    const body = document.createElement('div'); body.className = 'market-card-body';
+    const label = document.createElement('p'); label.className = 'pack-category'; label.textContent = pack.category;
+    const title = document.createElement('h2'); title.textContent = pack.title;
+    const desc = document.createElement('p'); desc.className = 'pack-description'; desc.textContent = pack.description;
+    const button = document.createElement('button'); const isSelected = selected.has(pack.id);
+    button.textContent = isSelected ? 'Selected ✓' : 'Select SkillPack +';
+    button.setAttribute('aria-pressed', String(isSelected));
+    button.setAttribute('aria-label', `${isSelected ? 'Deselect' : 'Select'} ${pack.title}`);
+    button.addEventListener('click', () => {
+      selected.has(pack.id) ? selected.delete(pack.id) : selected.add(pack.id);
+      try { localStorage.setItem('cognova-selected-packs', JSON.stringify([...selected])); } catch {}
+      renderCatalog();
+      const replacement = [...grid.querySelectorAll('button')].find(b => b.getAttribute('aria-label').endsWith(` ${pack.title}`));
+      if (replacement) replacement.focus(); else document.getElementById('selection-filter').focus();
+    });
+    body.append(label,title,desc,button); card.append(art,body); grid.append(card);
+  });
+  document.getElementById('result-count').textContent = `${results.length} illustrative SkillPacks`;
+  document.getElementById('selected-count').textContent = selected.size;
+  document.querySelector('.empty-state').hidden = results.length > 0;
+}
+search.addEventListener('input', renderCatalog); sort.addEventListener('change', renderCatalog);
+document.getElementById('selection-filter').addEventListener('click', event => {
+  selectedOnly = !selectedOnly; event.currentTarget.setAttribute('aria-pressed', String(selectedOnly)); renderCatalog();
+});
+document.getElementById('clear-filters').addEventListener('click', () => {
+  search.value = ''; category = 'All SkillPacks'; selectedOnly = false; sort.value = 'curated';
+  document.getElementById('selection-filter').setAttribute('aria-pressed','false');
+  [...categoryGroup.children].forEach((button,index) => button.setAttribute('aria-pressed',String(index === 0)));
+  renderCatalog(); search.focus();
+});
+renderCatalog();
