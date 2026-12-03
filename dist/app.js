@@ -33,34 +33,26 @@ instrument.addEventListener('pointerleave', () => {
   instrument.style.removeProperty('--rx'); instrument.style.removeProperty('--rz');
 });
 
-const siteTabs = [...document.querySelectorAll('.site-tabs [role="tab"]')];
-function openPage(name, updateHash = true) {
-  const active = siteTabs.find(t => t.dataset.page === name) || siteTabs[0];
-  siteTabs.forEach(tab => {
-    const selected = tab === active;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
-  });
-  if (updateHash) history.replaceState(null, '', active.dataset.page === 'company' ? '#home' : `#${active.dataset.page}`);
+const accountHashes = ['#account', '#learn', '#marketplace'];
+const accountLink = document.querySelector('.account-link');
+function openPage(name) {
+  const account = name === 'account';
+  document.getElementById('company-page').hidden = account;
+  document.getElementById('learn-page').hidden = !account;
+  document.body.classList.toggle('on-account', account);
+  if (account) accountLink.setAttribute('aria-current', 'page'); else accountLink.removeAttribute('aria-current');
 }
-siteTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => { openPage(tab.dataset.page); window.scrollTo({top: 0, behavior: 'instant'}); });
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % siteTabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + siteTabs.length) % siteTabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = siteTabs.length - 1;
-    if (next === undefined) return;
-    event.preventDefault(); openPage(siteTabs[next].dataset.page); siteTabs[next].focus();
-  });
-});
 function syncPage() {
-  openPage(['#learn', '#marketplace'].includes(location.hash) ? 'learn' : 'company', false);
+  const hash = location.hash;
+  if (accountHashes.includes(hash)) { openPage('account'); window.scrollTo({top: 0, behavior: 'instant'}); return; }
+  const wasAccount = !document.getElementById('learn-page').hidden;
+  openPage('company');
+  const target = hash.length > 1 && hash !== '#home' && document.getElementById(hash.slice(1));
+  if (hash === '#home') { window.scrollTo({top: 0, behavior: wasAccount ? 'instant' : 'smooth'}); return; }
+  if (target) target.scrollIntoView({behavior: wasAccount ? 'instant' : 'smooth'});
+  else if (wasAccount) window.scrollTo({top: 0, behavior: 'instant'});
 }
 window.addEventListener('hashchange', syncPage);
-document.querySelectorAll('[data-company-link]').forEach(link => link.addEventListener('click', () => openPage('company', false)));
 syncPage();
 
 const catalog = window.COGNOVA_CATALOG;
@@ -109,7 +101,7 @@ function renderCatalog() {
     });
     body.append(label,title,desc,button); card.append(art,body); grid.append(card);
   });
-  document.getElementById('result-count').textContent = `${results.length} illustrative SkillPacks`;
+  document.getElementById('result-count').textContent = `${results.length} SkillPacks`;
   document.getElementById('selected-count').textContent = selected.size;
   document.getElementById('overview-packs').textContent = selected.size;
   window.dispatchEvent(new Event('cognova-selection-change'));

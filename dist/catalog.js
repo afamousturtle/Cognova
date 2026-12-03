@@ -213,7 +213,7 @@ window.COGNOVA_CATALOG = [
     "id": "pack-36",
     "category": "Business & Enterprise",
     "title": "Workforce Onboarding",
-    "description": "An illustrative company-specific training pathway."
+    "description": "A company-specific training pathway, built with Cognova Enterprise."
   },
   {
     "id": "pack-37",

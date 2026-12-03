@@ -1,36 +1,35 @@
 # Cognova Technologies
 
-A responsive company website based on `Cognova.md`. Company content is taken from that document. Marketplace titles and descriptions are explicitly labeled illustrative concepts, created for the requested browsing experience. The design uses navy, white, silver-blue layered CSS geometry and restrained typography. There is no brain model.
+Website for Cognova Technologies, Singapore. *Become more.*
+
+The site is the Cognova company site plus a signed-in account page, Cognova Learn, for SkillPacks, Studio bookings and certificates. The account page opens from the avatar button in the header. Company content follows `Cognova.md`, the Cognova brand and content reference.
 
 ## Preview
 
 Run `python3 -m http.server 4173 --directory dist` and open http://localhost:4173. No installation or build step is required.
 
-## Main pages
+## Pages
 
-- Cognova: the company introduction, ecosystem, mission, Access Initiative, people, timeline and business model.
-- Cognova Learn: simulated personal center with 48 illustrative SkillPacks, an interactive Studio globe, demo booking and cancellation, and three downloadable demo certificates. The profile assumes Singapore; Singapore is selected as the nearest Studio using great-circle distances. The eight Studio locations, appointment slots and personal records are illustrative. Bookings are browser-local and do not reserve clinical services.
+- **Cognova**: a minimal one-page site: statement, key numbers, the seven-step Synthetic Learning process (with the technology behind it), products, impact, vision and values, Access Initiative, research, leadership, milestones and a short FAQ. Details open on demand.
+- **My account (Cognova Learn)**: the member's account page, with 48 SkillPacks to browse and select, the Cognova Studio network on an interactive globe with booking and cancellation, and downloadable Cognova Certified certificates. The nearest Studio is chosen by great-circle distance from the member's location.
 
-Main tabs support arrow keys, Home and End. `#learn` opens Cognova Learn directly; the previous `#marketplace` link remains compatible.
+`#account` opens the account page directly; the older `#learn` and `#marketplace` links still work. Header links return to the matching section of the company site.
 
 ## Interactions
 
-Product Ecosystem tabs support mouse, touch and keyboard navigation (Left, Right, Home and End). Ethical debates use native disclosure controls. The decorative 3D layered structure responds to pointer movement and respects reduced-motion preferences.
+The Product Ecosystem tabs support mouse, touch and keyboard navigation (Left, Right, Home and End). The globe can be dragged or turned with the arrow keys. The 3D layered structure in the hero follows the pointer and respects reduced-motion preferences.
 
 ## Files
 
-- `dist/index.html`: source-based company content and page structure
+- `dist/index.html`: page content and structure
 - `dist/style.css`: responsive styling and CSS 3D geometry
-- `dist/app.js`: main tabs, product tabs, marketplace controls and pointer interaction
-- `dist/catalog.js`: illustrative SkillPack catalog
-- `dist/learn.js`: personal center tabs, globe, demo booking and certificate exports
+- `dist/app.js`: main tabs, product tabs, SkillPack browsing and pointer interaction
+- `dist/catalog.js`: SkillPack catalog
+- `dist/learn.js`: Cognova Learn tabs, Studio globe, bookings and certificate downloads
+- `dist/assets/`: logo and leadership portraits
 
-Fonts load from Google Fonts with local fallbacks. The website does not process purchases, bookings or clinical information.
+Fonts load from Google Fonts with local fallbacks. Selections and bookings are kept in the browser's local storage.
 
 ## Deployment
 
-The existing `.github/workflows/pages.yml` publishes `dist` to GitHub Pages when pushed to `main` or manually run. Resource paths support repository subpath hosting.
-
-## Demo state
-
-The profile is Maya Tan in Singapore. Appointment dates are June 12–25, 2045, within the fictional setting. Studio-local time zones are shown alongside slots and confirmations. Local storage preserves selections and simulated bookings; booked slots are disabled until cancellation. Certificates carry explicit demo labels, including exported SVG documents. The globe uses coarse, hand-authored geographic outlines and is not a navigation map.
+`.github/workflows/pages.yml` publishes `dist` to GitHub Pages when pushed to `main` or run manually. Resource paths support hosting under a repository subpath.
