@@ -47,8 +47,52 @@ function project(longitude,latitude){const p=radians(latitude),l=radians(longitu
 function line(coords,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();let visible=false;coords.forEach(([a,b])=>{const p=project(a,b);if(p.z>0){if(visible)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);visible=true;}else visible=false;});ctx.stroke();}
 function drawGlobe(){if(!ctx)return;ctx.clearRect(0,0,W,H);const grad=ctx.createRadialGradient(290,230,40,CX,CY,R);grad.addColorStop(0,'#25476b');grad.addColorStop(1,'#102439');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.fill();for(let a=-180;a<180;a+=30){const coords=[];for(let b=-90;b<=90;b+=2)coords.push([a,b]);line(coords,'#51779a40');}for(let b=-60;b<=60;b+=30){const coords=[];for(let a=-180;a<=180;a+=2)coords.push([a,b]);line(coords,'#51779a40');}continents.forEach(points=>{const densified=[];for(let i=1;i<points.length;i++){const [a,b]=points[i-1],[c,d]=points[i];const n=Math.ceil(Math.max(Math.abs(c-a),Math.abs(d-b))/2);for(let j=0;j<=n;j++)densified.push([a+(c-a)*j/n,b+(d-b)*j/n]);}line(densified,'#91b5cb',1.4);});ctx.strokeStyle='#7ca4c955';ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.stroke();$('globe-markers').replaceChildren();studios.forEach(s=>{const p=project(s.lon,s.lat);if(p.z<.04)return;const button=document.createElement('button');button.className='globe-marker'+(s.id===studio.id?' active':'');button.style.left=`${p.x/W*100}%`;button.style.top=`${p.y/H*100}%`;button.textContent=s.city;button.setAttribute('aria-label',`Select ${s.city} Studio`);button.setAttribute('aria-pressed',String(s.id===studio.id));button.addEventListener('click',()=>chooseStudio(s));$('globe-markers').append(button);});}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(!drag)return;lon-=(e.clientX-drag.x)*.35;lat=Math.max(-65,Math.min(65,lat+(e.clientY-drag.y)*.25));drag={x:e.clientX,y:e.clientY};drawGlobe();});['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>drag=null));canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')lon-=15;if(e.key==='ArrowRight')lon+=15;if(e.key==='ArrowUp')lat=Math.min(65,lat+10);if(e.key==='ArrowDown')lat=Math.max(-65,lat-10);if(e.key==='Home'){lon=103.8198;lat=12;}drawGlobe();});
-const certificates=[{title:'Python Programming',date:'2045-04-18',id:'CC-2045-PY-48213',category:'Technology'},{title:'Mandarin',date:'2045-02-06',id:'CC-2045-MD-31907',category:'Languages'},{title:'Digital Skills',date:'2044-11-22',id:'CC-2044-DS-77450',category:'Foundation Catalog'}];
-function downloadCertificate(c){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850"><rect width="1200" height="850" fill="#f5f7fa"/><rect x="40" y="40" width="1120" height="770" fill="none" stroke="#92a9c7"/><g fill="#17263c" text-anchor="middle" font-family="Arial,sans-serif"><text x="600" y="140" font-size="24">COGNOVA CERTIFIED</text><text x="600" y="240" font-size="18" fill="#647184">THIS CERTIFIES THAT THE HOLDER HAS PASSED THE CERTIFIED TEST IN</text><text x="600" y="350" font-size="60">${c.title}</text><text x="600" y="440" font-size="34">Maya Tan</text><text x="600" y="520" font-size="20">${dateFormat(c.date)}</text><text x="600" y="650" font-size="18">${c.id}</text><text x="600" y="720" font-size="16" fill="#647184">Cognova Technologies · Singapore</text></g></svg>`;const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download=c.id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-certificates.forEach(c=>{const card=document.createElement('article');card.className='certificate-card';const seal=document.createElement('div');seal.className='certificate-seal';seal.setAttribute('aria-hidden','true');seal.textContent='C';const label=document.createElement('p');label.className='eyebrow';label.textContent='Cognova Certified';const title=document.createElement('h3');title.textContent=c.title;const person=document.createElement('p');person.textContent='Maya Tan';const date=document.createElement('p');date.className='certificate-date';date.textContent='Issued '+dateFormat(c.date);const id=document.createElement('small');id.textContent=c.id;const button=document.createElement('button');button.textContent='Download certificate';button.addEventListener('click',()=>downloadCertificate(c));card.append(seal,label,title,person,date,id,button);$('certificate-grid').append(card);});
+const certificates=[{title:'Python Programming',date:'2045-04-18',id:'CC-2045-PY-48213',category:'Technology',score:'96 / 100',studio:'Singapore'},{title:'Mandarin',date:'2045-02-06',id:'CC-2045-MD-31907',category:'Languages',score:'92 / 100',studio:'Singapore'},{title:'Digital Skills',date:'2044-11-22',id:'CC-2044-DS-77450',category:'Foundation Catalog',score:'98 / 100',studio:'Singapore'}];
+const logoSvg='<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>';
+function certificateElement(c){
+  const frame=document.createElement('div');frame.className='cert-frame';
+  frame.innerHTML=`<div class="cert">
+    <div class="cert-top"><span class="cert-brand">${logoSvg}Cognova Certified</span><span class="cert-id">${c.id}</span></div>
+    <div class="cert-body">
+      <p class="cert-kicker">Certificate of Proficiency</p>
+      <p class="cert-small">This certifies that</p>
+      <p class="cert-name">Maya Tan</p>
+      <p class="cert-small">has passed the Cognova Certified test in</p>
+      <p class="cert-skill">${c.title}</p>
+      <p class="cert-meta">${c.category} SkillPack · Benchmark score ${c.score}</p>
+    </div>
+    <div class="cert-foot">
+      <div class="cert-sign"><span class="cert-signature">Arjun Rao</span><span class="cert-line"></span><b>Dr. Arjun Rao</b><span>Co-founder &amp; CEO</span></div>
+      <div class="cert-seal" aria-hidden="true"><div>${logoSvg}</div></div>
+      <div class="cert-sign"><span class="cert-signature">Wei Chen</span><span class="cert-line"></span><b>Dr. Wei Chen</b><span>Co-founder &amp; Chief Scientist</span></div>
+    </div>
+    <div class="cert-strip"><span>Issued ${dateFormat(c.date)} · ${c.studio} Studio</span><span>Cognova Technologies · Singapore</span></div>
+  </div>`;
+  return frame;
+}
+const certDialog=document.createElement('dialog');certDialog.className='cert-dialog';certDialog.setAttribute('aria-label','Certificate');
+certDialog.innerHTML=`<div class="cert-dialog-bar"><div><p class="cert-dialog-label">Cognova Certified</p><h3 class="cert-dialog-title"></h3></div><button class="cert-close" type="button" aria-label="Close certificate">×</button></div><div class="cert-dialog-view"></div><div class="cert-details"><div><span>Status</span><b class="cert-valid">Valid</b></div><div><span>Holder</span><b>Maya Tan</b></div><div><span>Issued</span><b class="cert-d-date"></b></div><div><span>Certificate ID</span><b class="cert-d-id"></b></div><button type="button" class="cert-copy">Copy ID</button></div>`;
+document.body.append(certDialog);
+certDialog.querySelector('.cert-close').addEventListener('click',()=>certDialog.close());
+certDialog.addEventListener('click',e=>{if(e.target===certDialog)certDialog.close();});
+const copyButton=certDialog.querySelector('.cert-copy');
+copyButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copyButton.dataset.id);copyButton.textContent='Copied';}catch{copyButton.textContent=copyButton.dataset.id;}setTimeout(()=>copyButton.textContent='Copy ID',1600);});
+function openCertificate(c){
+  certDialog.querySelector('.cert-dialog-title').textContent=c.title;
+  certDialog.querySelector('.cert-dialog-view').replaceChildren(certificateElement(c));
+  certDialog.querySelector('.cert-d-date').textContent=dateFormat(c.date);
+  certDialog.querySelector('.cert-d-id').textContent=c.id;
+  copyButton.dataset.id=c.id;copyButton.textContent='Copy ID';
+  certDialog.showModal();
+}
+certificates.forEach(c=>{
+  const card=document.createElement('button');card.type='button';card.className='certificate-card';
+  card.setAttribute('aria-label',`View ${c.title} certificate`);
+  const preview=certificateElement(c);preview.setAttribute('aria-hidden','true');
+  const info=document.createElement('div');info.className='certificate-info';
+  info.innerHTML=`<span><b>${c.title}</b><small>Issued ${dateFormat(c.date)}</small></span><span class="certificate-view">View →</span>`;
+  card.append(preview,info);card.addEventListener('click',()=>openCertificate(c));
+  $('certificate-grid').append(card);
+});
 chooseStudio(studios[0]);renderBookings();
 })();

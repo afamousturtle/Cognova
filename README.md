@@ -11,7 +11,7 @@ Run `python3 -m http.server 4173 --directory dist` and open http://localhost:417
 ## Pages
 
 - **Cognova**: a minimal one-page site: statement, key numbers, the seven-step Synthetic Learning process (with the technology behind it), products, impact, vision and values, Access Initiative, research, leadership, milestones and a short FAQ. Details open on demand.
-- **My account (Cognova Learn)**: the member's account page, with 48 SkillPacks to browse and select, the Cognova Studio network on an interactive globe with booking and cancellation, and downloadable Cognova Certified certificates. The nearest Studio is chosen by great-circle distance from the member's location.
+- **My account (Cognova Learn)**: the member's account page, with 48 SkillPacks to browse and select, the Cognova Studio network on an interactive globe with booking and cancellation, and Cognova Certified certificates that open in a full-size online view. The nearest Studio is chosen by great-circle distance from the member's location.
 
 `#account` opens the account page directly; the older `#learn` and `#marketplace` links still work. Header links return to the matching section of the company site.
 
@@ -25,7 +25,7 @@ The Product Ecosystem tabs support mouse, touch and keyboard navigation (Left, R
 - `dist/style.css`: responsive styling and CSS 3D geometry
 - `dist/app.js`: main tabs, product tabs, SkillPack browsing and pointer interaction
 - `dist/catalog.js`: SkillPack catalog
-- `dist/learn.js`: Cognova Learn tabs, Studio globe, bookings and certificate downloads
+- `dist/learn.js`: Cognova Learn tabs, Studio globe, bookings and the online certificate viewer
 - `dist/assets/`: logo and leadership portraits
 
 Fonts load from Google Fonts with local fallbacks. Selections and bookings are kept in the browser's local storage.
