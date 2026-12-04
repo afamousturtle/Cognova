@@ -14,14 +14,14 @@
 .infusion-room-view figure {margin:14px 0 0}
 .infusion-room-view figcaption {margin-top:6px;color:var(--muted);font-size:13px}
 @media(max-width:760px){.infusion-study{grid-template-columns:1fr}}
-.tracer-plate {position:relative;overflow:hidden;border-radius:18px;background:var(--sand)}
+.tracer-plate {position:relative;overflow:hidden;border-radius:18px;background:#141129}
 .tracer-plate img {display:block;width:100%;height:auto}
 .tracer-plate svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tracer-plate text {font-family:var(--sans);font-size:24px;font-weight:500;fill:currentColor}
 .tracer-plate path {stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.8}
-.tracer-plate circle {fill:white;stroke:currentColor;stroke-width:1.5}
-.tracer-plate .vesicle-label {color:#394456}
-.tracer-plate .bound-label {color:#412daa}
+.tracer-plate circle {fill:#17142b;stroke:currentColor;stroke-width:1.5}
+.tracer-plate .cleft-label {color:#e3edff}
+.tracer-plate .bound-label {color:#dcc8ff}
 .tracer-study figcaption {margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5}
 .mirror-study {max-width:830px;margin:26px 0 0}
 .mirror-study .study-choices {margin-bottom:14px}
