@@ -24,7 +24,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const accountViews = {'#account':'overview', '#learn':'overview', '#marketplace':'packs', '#store':'packs', '#book':'sessions', '#vault':'vault', '#certificates':'certificates'};
 const accountLink = document.querySelector('.account-link');
 const pages = {overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
-const tabLinks = [...document.querySelectorAll('.subnav [data-tab]')];
+const tabLinks = [...document.querySelectorAll('header [data-tab]')];
 const skillFields = [...document.querySelectorAll('#skillpacks a.field')];
 // Use the layout edge so hover and reveal animations do not shift the return position.
 function fieldViewportTop(field) {
