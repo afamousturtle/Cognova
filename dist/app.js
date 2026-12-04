@@ -26,6 +26,23 @@ const accountLink = document.querySelector('.account-link');
 const pages = {marketplace:document.getElementById('marketplace'), overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
 const tabLinks = [...document.querySelectorAll('header [data-tab]')];
 const skillFields = [...document.querySelectorAll('#skillpacks a.field')];
+const fieldTrack = document.getElementById('field-track');
+const fieldPrev = document.getElementById('field-prev');
+const fieldNext = document.getElementById('field-next');
+function updateFieldControls() {
+  fieldPrev.disabled = fieldTrack.scrollLeft <= 2;
+  fieldNext.disabled = fieldTrack.scrollLeft + fieldTrack.clientWidth >= fieldTrack.scrollWidth - 2;
+}
+function scrollFields(direction) {
+  const stride = skillFields[1].offsetLeft - skillFields[0].offsetLeft;
+  const visible = Math.max(1, Math.floor(fieldTrack.clientWidth / stride));
+  fieldTrack.scrollBy({left: direction * visible * stride, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+}
+fieldPrev.addEventListener('click', () => scrollFields(-1));
+fieldNext.addEventListener('click', () => scrollFields(1));
+fieldTrack.addEventListener('scroll', updateFieldControls, {passive:true});
+new ResizeObserver(updateFieldControls).observe(fieldTrack);
+updateFieldControls();
 // Use the layout edge so hover and reveal animations do not shift the return position.
 function fieldViewportTop(field) {
   return field.offsetParent.getBoundingClientRect().top + field.offsetTop;
@@ -189,7 +206,7 @@ document.querySelectorAll('.field-canvas').forEach(neuralField);
 
 /* Fade sections in as they scroll into view. */
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const selector = ['#company-page .section > *', '.stats > div', '.fields > *', '.beats > li', '.product',
+  const selector = ['#company-page .section > *', '.stats > div', '.beats > li', '.product',
     '.spec-row', '.stage-list > li', '.safety-grid > article', '.limit-grid > li', '.people-grid > article',
     '.years > li', '.words > li', '.values > li', '.access-facts > div', '.flow > *'].join(',');
   const revealer = new IntersectionObserver(entries => entries.forEach(entry => {
