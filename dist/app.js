@@ -21,9 +21,9 @@ tabs.forEach((tab, index) => {
 });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const accountViews = {'#account':'overview', '#learn':'overview', '#marketplace':'packs', '#store':'packs', '#book':'sessions', '#vault':'vault', '#certificates':'certificates'};
+const accountViews = {'#account':'overview', '#learn':'overview', '#cart':'cart', '#sessions':'sessions', '#book':'sessions', '#vault':'vault', '#certificates':'certificates'};
 const accountLink = document.querySelector('.account-link');
-const pages = {overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
+const pages = {marketplace:document.getElementById('marketplace'), overview: document.getElementById('overview-page'), technology: document.getElementById('tech-page')};
 const tabLinks = [...document.querySelectorAll('header [data-tab]')];
 const skillFields = [...document.querySelectorAll('#skillpacks a.field')];
 // Use the layout edge so hover and reveal animations do not shift the return position.
@@ -51,16 +51,20 @@ function syncPage() {
     const sidebarBack = document.querySelector('.acct-side-foot a');
     sidebarBack.href = studioRoute ? '#studio-locations' : '#home';
     sidebarBack.textContent = studioRoute ? '← Back to Studio map' : '← Back to Cognova';
-    if (accountViews[hash] === 'packs' && history.state?.fromSkillPacks) {
-      sidebarBack.href = '#skillpacks';
-      sidebarBack.textContent = '← Back to SkillPacks';
-    }
     document.getElementById('studio-map-back').hidden = !studioRoute;
     const view = studioRoute ? 'sessions' : accountViews[hash];
-    if (view) document.querySelector(`.acct-nav [data-view="${view}"]`)?.click();
+    if (view) document.dispatchEvent(new CustomEvent('account:view', {detail:view}));
     if (studioRoute) document.dispatchEvent(new CustomEvent('studio:open', {detail: studioRoute[1]}));
     if (studioRoute || hash === '#book') document.querySelector('.book')?.scrollIntoView({behavior: 'instant'});
     else window.scrollTo({top: 0, behavior: 'instant'});
+    return;
+  }
+  if (hash.split('?')[0] === '#marketplace' || hash === '#store') {
+    openPage('marketplace');
+    const category = new URLSearchParams(hash.split('?')[1]).get('category');
+    document.dispatchEvent(new CustomEvent('marketplace:open', {detail:category}));
+    document.getElementById('market-return').hidden = !history.state?.fromSkillPacks;
+    window.scrollTo({top:0, behavior:'instant'});
     return;
   }
   const target = hash.length > 1 && document.getElementById(hash.slice(1));
@@ -102,7 +106,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const dest = link.getAttribute('href');
-  if (dest === '#store' && skillFields.includes(link)) {
+  if (skillFields.includes(link)) {
     event.preventDefault();
     const skillField = {index:skillFields.indexOf(link), top:fieldViewportTop(link)};
     history.replaceState({...history.state, skillField}, '', '#skillpacks');
@@ -201,3 +205,18 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     revealer.observe(el);
   });
 }
+
+const serviceMenu = document.querySelector('.service-menu');
+document.addEventListener('click', event => {
+  if (!serviceMenu.contains(event.target) || event.target.closest('.service-panel a')) serviceMenu.open = false;
+});
+serviceMenu.addEventListener('focusout', event => {
+  if (!serviceMenu.contains(event.relatedTarget)) serviceMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && serviceMenu.open) {
+    serviceMenu.open = false;
+    serviceMenu.querySelector('summary').focus();
+  }
+});
+window.addEventListener('hashchange', () => { serviceMenu.open = false; });

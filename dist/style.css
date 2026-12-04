@@ -139,6 +139,8 @@ header a:hover{color:var(--glow)}
 .years{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
 .years li{padding:26px 20px 0 0;font-size:15px;color:var(--muted);position:relative}
 .years li:before{content:'';position:absolute;top:-3px;left:0;width:2px;height:9px;background:var(--accent)}
+.years li{display:flex;flex-direction:column;gap:16px}
+.years img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-top:auto;border-radius:10px}
 .years span{display:block;font-size:28px;font-weight:600;letter-spacing:-.04em;color:var(--text);margin-bottom:6px}
 
 /* FAQ */
@@ -367,7 +369,6 @@ body.on-account .header-cta{display:none}
 .acct-side-foot{margin-top:auto;padding:0 12px;font-size:13px;color:var(--muted)}
 .acct-side-foot a:hover{color:var(--accent)}
 .acct-main{padding:44px 5% 90px;min-width:0}
-.acct-view{max-width:1120px}
 .acct-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:30px}
 .acct-head h1{font-size:clamp(30px,3vw,42px);font-weight:600;letter-spacing:-.045em;line-height:1.1}
 .acct-date{font-size:13px;color:var(--muted);margin-bottom:6px}
@@ -560,6 +561,7 @@ body.on-account .header-cta{display:none}
 .hero-inner,.t-hero{position:relative;isolation:isolate}
 .field-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 90% 85% at 60% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 90% 85% at 60% 50%,#000 30%,transparent 100%)}
 .hero h1,.t-hero h1{background:var(--grad-light);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.t-hero h1{line-height:1.12;padding-bottom:.12em}
 .hero-inner:after{content:'';position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--ink));pointer-events:none;z-index:0}
 .button.light{box-shadow:0 0 0 1px #ffffff22,0 8px 30px #7cdcff33}
 
@@ -677,10 +679,10 @@ body.on-account .header-cta{display:none}
   --studio-rule:#cbd4d8;
   background:var(--paper);
 }
-#overview-page > :is(.statement,.stats,.section),
-#tech-page > :is(.stats,.stages-sec,.research){background:transparent}
+#overview-page > :is(.statement,.stats,.section):not(.cta),
+.tech-content > :is(.stats,.stages-sec,.research){background:transparent}
 #overview-page > .section + .section{position:relative}
-#overview-page > .section + .section::before{
+#overview-page > .section + .section:not(.cta)::before{
   content:"";position:absolute;inset:0 7% auto;width:auto;height:1px;background:var(--studio-rule);border-radius:0;z-index:auto;
 }
 #overview-page .impact{color:var(--text)}
@@ -717,7 +719,7 @@ body.on-account .header-cta{display:none}
     background:var(--accent);
     mask:url("assets/cognova-logo.svg") center / contain no-repeat;
   }
-  #tech-page .cta::after{
+  .cta::after{
     content:"";position:absolute;inset:0 0 0 auto;width:min(27%,calc((100% - 660px)/2));z-index:-1;pointer-events:none;
     background:linear-gradient(90deg,transparent,#8d80e69c 40%,#7cdcffb3);
     mask:url("assets/cognova-pathways.svg") 24% 47% / max(515px,46vw) auto no-repeat;

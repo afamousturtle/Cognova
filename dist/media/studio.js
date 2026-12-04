@@ -21,7 +21,6 @@
     movie.load();
   }
   const turntable = document.getElementById('scanner-turntable');
-  const cutaway = document.getElementById('scanner-cutaway');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let onScreen = false;
   let wantsPlay = !reducedMotion.matches;
@@ -81,9 +80,9 @@
   });
   const detailStudy = document.querySelector('.scanner-study');
   function selectDetail(button) {
-    const layers = button.dataset.detail === 'layers';
-    turntable.hidden = layers;
-    cutaway.hidden = !layers;
+    for (const choice of button.parentElement.querySelectorAll('[aria-controls]')) {
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+    }
     selectButton(button.parentElement, button);
     syncPlayback();
   }
@@ -152,4 +151,32 @@
     onScreen = true;
     syncPlayback();
   }
+})();
+
+(() => {
+  const page = document.getElementById('tech-page');
+  const links = [...page.querySelectorAll('.tech-nav a')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  let frame = 0;
+  function update() {
+    frame = 0;
+    if (page.hidden) return;
+    const threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 12;
+    let current = 0;
+    targets.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= threshold) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!frame && !page.hidden) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('load', schedule);
+  schedule();
 })();

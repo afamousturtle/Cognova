@@ -51,8 +51,14 @@ function showView(name) {
   if (name === 'vault') startBrain(); else stopBrain();
   window.scrollTo({top: 0, behavior: 'instant'});
 }
-navButtons.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
-document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showView(b.dataset.goto)));
+document.addEventListener('account:view', event => showView(event.detail));
+function navigateAccount(view) {
+  const hash = view === 'overview' ? '#account' : '#' + view;
+  if (location.hash === hash) showView(view);
+  else location.hash = hash;
+}
+navButtons.forEach(b => b.addEventListener('click', () => navigateAccount(b.dataset.view)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigateAccount(b.dataset.goto)));
 
 /* ---------- Overview: current journey ---------- */
 const steps = [
@@ -81,19 +87,67 @@ steps.forEach(([name, time, note], i) => {
 });
 
 /* ---------- SkillPacks ---------- */
-let saved = new Set(store.get('cognova-selected-packs', []).filter(id => pack(id)));
+const cartKey = 'cognova-selected-packs';
+function readCart() {
+  const ids = store.get(cartKey, []);
+  return new Set(Array.isArray(ids) ? ids.filter(id => pack(id) && !learned[id] && id !== inProgress) : []);
+}
+let saved = readCart();
+function renderCart() {
+  const items = $('cart-items');
+  items.replaceChildren();
+  let total = 0;
+  saved.forEach(id => {
+    const p = pack(id);
+    total += p.price;
+    const row = document.createElement('article');
+    row.className = 'cart-row';
+    row.innerHTML = `<img src="${cover(p)}" alt=""><div><small>${p.category}</small><h2>${p.title}</h2></div><strong>${money(p.price)}</strong><button class="btn-line" type="button">Remove</button><button class="btn-dark" type="button">Book a session</button>`;
+    row.querySelector('.btn-line').onclick = () => setInCart(id, false);
+    row.querySelector('.btn-dark').onclick = () => bookPack(p);
+    items.append(row);
+  });
+  if (!saved.size) items.textContent = 'Your cart is empty. Browse the Marketplace to choose a SkillPack.';
+  $('cart-total').textContent = saved.size ? 'Total · ' + money(total) : '';
+  document.querySelectorAll('[data-cart-count]').forEach(el => el.textContent = saved.size);
+}
+function setInCart(id, add) {
+  saved = readCart();
+  if (add) saved.add(id);
+  else saved.delete(id);
+  store.set(cartKey, [...saved]);
+  renderCart(); renderPacks(); refreshPackOptions();
+}
+window.addEventListener('storage', event => {
+  if (event.key === cartKey || event.key === null) {
+    saved = readCart();
+    renderCart(); renderPacks(); refreshPackOptions();
+    if (dialog.open) updateCartButton();
+  }
+});
 let category = 'All';
 const categories = ['All', ...new Set(catalog.map(p => p.category))];
+function selectCategory(name) {
+  category = categories.includes(name) ? name : 'All';
+  for (const button of $('pack-categories').children) {
+    button.setAttribute('aria-pressed', String(button.textContent === category));
+  }
+  renderPacks();
+}
+document.addEventListener('marketplace:open', event => {
+  $('pack-search').value = '';
+  selectCategory(event.detail);
+});
 categories.forEach(name => {
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', String(name === category));
-  b.addEventListener('click', () => { category = name; [...$('pack-categories').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderPacks(); });
+  b.addEventListener('click', () => selectCategory(name));
   $('pack-categories').append(b);
 });
 function status(p) {
   if (learned[p.id]) return ['Learned', 'learned'];
   if (p.id === inProgress) return ['In progress', 'learned'];
-  if (saved.has(p.id)) return ['Saved', ''];
+  if (saved.has(p.id)) return ['In cart', ''];
   return null;
 }
 function renderPacks() {
@@ -133,18 +187,32 @@ function openPack(p) {
   $('pd-note').textContent = note;
   const owned = learned[p.id] || p.id === inProgress;
   $('pd-book').hidden = owned; $('pd-save').hidden = owned;
-  $('pd-save').textContent = saved.has(p.id) ? 'Saved ✓' : 'Save to my plan';
+  updateCartButton();
   dialog.showModal();
+}
+function updateCartButton() {
+  $('pd-save').textContent = saved.has(current.id) ? 'View cart' : 'Add to cart';
 }
 $('pd-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 $('pd-save').addEventListener('click', () => {
-  saved.has(current.id) ? saved.delete(current.id) : saved.add(current.id);
-  store.set('cognova-selected-packs', [...saved]);
-  $('pd-save').textContent = saved.has(current.id) ? 'Saved ✓' : 'Save to my plan';
-  renderPacks(); refreshPackOptions();
+  if (saved.has(current.id)) {
+    dialog.close();
+    navigateAccount('cart');
+    return;
+  }
+  setInCart(current.id, true);
+  updateCartButton();
 });
-$('pd-book').addEventListener('click', () => { dialog.close(); refreshPackOptions(); $('booking-pack').value = current.id; showView('sessions'); editLocation(); });
+function bookPack(p) {
+  refreshPackOptions();
+  $('booking-pack').value = p.id;
+  $('booking-type').value = fullVisit;
+  editLocation();
+  if (location.hash === '#book') showView('sessions');
+  else location.hash = '#book';
+}
+$('pd-book').addEventListener('click', () => { dialog.close(); bookPack(current); });
 
 /* ---------- Studio directory and local booking calendar ---------- */
 const studios = window.COGNOVA_STUDIOS;
@@ -302,7 +370,7 @@ function refreshPackOptions() {
   const value=$('booking-pack').value;
   $('booking-pack').replaceChildren();
   const ordered=catalog.filter(p=>!learned[p.id]).sort((a,b)=>Number(saved.has(b.id))-Number(saved.has(a.id)));
-  ordered.forEach(p=>{const o=new Option(p.title+(saved.has(p.id)?' · Saved':''),p.id); $('booking-pack').append(o);});
+  ordered.forEach(p=>{const o=new Option(p.title+(saved.has(p.id)?' · In cart':''),p.id); $('booking-pack').append(o);});
   if(ordered.some(p=>p.id===value)) $('booking-pack').value=value;
 }
 
@@ -461,6 +529,7 @@ $('booking-form').addEventListener('submit',e=>{
     }
     const ref='CGN-'+(crypto.randomUUID?.()||String(Date.now())).replace(/-/g,'').slice(0,8).toUpperCase();
     bookings.push({id:ref,studio:id,pack:skill,type,date,time}); chosenTime='';
+    if (type === fullVisit && saved.has(skill)) setInCart(skill, false);
     return 'Booked · '+studio.city+' / '+studio.district+' · '+dateFormat(date)+' at '+time+' local. Confirmation '+ref+' is in Upcoming.';
   });
 });
@@ -685,5 +754,5 @@ certificates.forEach(c => {
 });
 $('certificate-grid').insertAdjacentHTML('beforeend', '<div class="cert-pending"><b>Spanish</b>Certified test on Monday 12 June, 10:30.<br>Your certificate will appear here once you pass.</div>');
 
-refreshPackOptions(); renderPacks(); renderDirectory(); renderUpcoming();
+refreshPackOptions(); renderPacks(); renderCart(); renderDirectory(); renderUpcoming();
 })();

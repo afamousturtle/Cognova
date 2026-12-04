@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="37 61 211 173" fill="none">
-  <title>Learner A’s wiring for the Spanish SkillPack comparison</title>
+  <title>Baseline wiring and proposed connection changes</title>
   <style>#baseline:target ~ .changes { display: none; }</style>
   <g id="baseline" stroke-linecap="round">
     <path stroke="#b8bdcd" stroke-width="1.3" d="M101 89L144 81 M186 103L219 135 M206 175L177 205 M135 213L90 191 M61 160L68 121 M68 121L111 133 M219 135L172 166 M206 175L172 166 M135 213L127 171 M90 191L127 171 M111 133L158 128 M127 171L111 133 M158 128L127 171"/>
