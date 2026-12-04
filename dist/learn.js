@@ -2,6 +2,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const catalog = window.COGNOVA_CATALOG;
+$('catalog-total').textContent = catalog.length;
 const pack = id => catalog.find(p => p.id === id);
 const dateFormat = (value, opts = {day:'numeric', month:'long', year:'numeric'}) => new Date(value + 'T12:00:00Z').toLocaleDateString('en-GB', {...opts, timeZone:'UTC'});
 const logoSvg = '<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><use href="#cognova-mark"/></svg>';
@@ -16,14 +17,17 @@ const inProgress = 'pack-8';
 
 /* ---------- SkillPack details by category ---------- */
 const categoryInfo = {
-  'Music & Sound':        {price: 2900, hours: 1500, nights: 4, tasks: 36},
-  'Languages':            {price: 3400, hours: 1100, nights: 4, tasks: 48},
-  'Technology':           {price: 2600, hours: 700,  nights: 3, tasks: 40},
-  'Design & Arts':        {price: 2400, hours: 800,  nights: 3, tasks: 32},
-  'Science & Research':   {price: 3100, hours: 1200, nights: 4, tasks: 44},
-  'Business & Enterprise':{price: 2200, hours: 500,  nights: 3, tasks: 30},
-  'Foundation Catalog':   {price: 890,  hours: 300,  nights: 2, tasks: 24},
-  'Craft & Making':       {price: 2100, hours: 900,  nights: 3, tasks: 28}
+  'Food & Beverage':       {hours: 900, nights: 3, tasks: 28},
+  'Dance & Performance':  {hours: 800, nights: 3, tasks: 32},
+  'Sports':               {hours: 300, nights: 3, tasks: 28},
+  'Music & Sound':        {hours: 1500, nights: 4, tasks: 36},
+  'Languages':            {hours: 1100, nights: 4, tasks: 48},
+  'Technology':           {hours: 700,  nights: 3, tasks: 40},
+  'Design & Arts':        {hours: 800,  nights: 3, tasks: 32},
+  'Science & Research':   {hours: 1200, nights: 4, tasks: 44},
+  'Business & Enterprise':{hours: 500,  nights: 3, tasks: 30},
+  'Foundation Catalog':   {hours: 300,  nights: 2, tasks: 24},
+  'Craft & Making':       {hours: 900,  nights: 3, tasks: 28}
 };
 const hourOverrides = {'pack-7': 2200, 'pack-9': 2200, 'pack-11': 2200, 'pack-13': 600, 'pack-16': 1000};
 const physical = new Set(['pack-1', 'pack-4', 'pack-6', 'pack-12', 'pack-43', 'pack-44', 'pack-45', 'pack-46', 'pack-47', 'pack-48']);
@@ -32,16 +36,35 @@ catalog.forEach((p, i) => {
   const info = categoryInfo[p.category];
   const n = Number(p.id.split('-')[1]);
   Object.assign(p, {
-    price: info.price + (n % 4) * 150,
     hours: hourOverrides[p.id] || info.hours + (n % 3) * 100,
     nights: info.nights, tasks: info.tasks + (n % 3) * 2,
-    physical: physical.has(p.id),
-    publisher: n % 5 === 0 && p.category !== 'Foundation Catalog' ? partners[i % partners.length] : 'Cognova'
+    physical: p.physical ?? physical.has(p.id),
+    publisher: p.publisher ?? (n % 5 === 0 && p.category !== 'Foundation Catalog' ? partners[i % partners.length] : 'Cognova')
   });
 });
 const money = v => 'S$' + v.toLocaleString('en-SG');
+document.querySelectorAll('.field [data-starting-price]').forEach(label => {
+  const query = label.closest('a').hash.split('?')[1];
+  const field = new URLSearchParams(query).get('category');
+  const prices = catalog.filter(p => p.category === field).map(p => p.price);
+  if (prices.length) label.textContent = money(Math.min(...prices));
+});
 const hours = v => v.toLocaleString('en-SG') + ' h';
-const cover = (p, version = '') => 'media/packs/' + p.id + version + '.webp?rev=panorama';
+const cover = (p, version = '') => 'media/packs/' + (p.artwork || p.id + version + '.webp?rev=panorama');
+
+function packCover(p, version = '') {
+  const detail = version === '-wide';
+  let content = '';
+  let variant = 'plain';
+  if (p.publisher === 'NYU Shanghai') {
+    variant = 'nyu';
+    content = `<img src="media/nyu-shanghai-white.png" alt=""><span class="cover-code">${p.courseCode || ''}</span>`;
+  } else if (p.artwork !== null) {
+    variant = 'photo';
+    content = `<img loading="${detail ? 'eager' : 'lazy'}" decoding="async" src="${cover(p, version)}" alt="">`;
+  }
+  return `<div class="skill-cover cover-${variant}" data-field="${p.category}">${content}</div>`;
+}
 
 /* ---------- Account navigation ---------- */
 const navButtons = [...document.querySelectorAll('.acct-nav [data-view]')];
@@ -102,7 +125,7 @@ function renderCart() {
     total += p.price;
     const row = document.createElement('article');
     row.className = 'cart-row';
-    row.innerHTML = `<img src="${cover(p)}" alt=""><div><small>${p.category}</small><h2>${p.title}</h2></div><strong>${money(p.price)}</strong><button class="btn-line" type="button">Remove</button><button class="btn-dark" type="button">Book a session</button>`;
+    row.innerHTML = `${p.artwork === null ? '' : `<img src="${cover(p)}" alt="">`}<div><small>${p.courseCode || p.category}</small><h2>${p.title}</h2></div><strong>${money(p.price)}</strong><button class="btn-line" type="button">Remove</button><button class="btn-dark" type="button">Book a session</button>`;
     row.querySelector('.btn-line').onclick = () => setInCart(id, false);
     row.querySelector('.btn-dark').onclick = () => bookPack(p);
     items.append(row);
@@ -152,14 +175,14 @@ function status(p) {
 }
 function renderPacks() {
   const q = $('pack-search').value.trim().toLowerCase();
-  const list = catalog.filter(p => (category === 'All' || p.category === category) && `${p.title} ${p.description} ${p.category} ${p.publisher}`.toLowerCase().includes(q));
+  const list = catalog.filter(p => (category === 'All' || p.category === category) && `${p.title} ${p.description} ${p.category} ${p.publisher} ${p.courseCode ? 'IMA Interactive Media Arts ' + p.courseCode : ''}`.toLowerCase().includes(q));
   $('pack-grid').replaceChildren();
   list.forEach(p => {
     const card = document.createElement('button');
     card.type = 'button'; card.className = 'pack';
     const st = status(p);
-    card.innerHTML = `<div class="pack-art"><img loading="lazy" decoding="async" src="${cover(p)}" alt="">${st ? `<span class="pack-badge ${st[1]}">${st[0]}</span>` : ''}</div>
-      <div class="pack-body"><small>${p.category} · ${p.publisher}</small><b>${p.title}</b><p>${p.description}</p>
+    card.innerHTML = `<div class="pack-art">${packCover(p)}${st ? `<span class="pack-badge ${st[1]}">${st[0]}</span>` : ''}</div>
+      <div class="pack-body"><small class="pack-meta"><span>${p.category}</span> <span>By ${p.publisher}</span></small><b>${p.title}</b><p>${p.description}</p>
       <div class="pack-foot"><span>Saves ≈ ${hours(p.hours)}</span><strong>${money(p.price)}</strong></div></div>`;
     card.addEventListener('click', () => openPack(p));
     $('pack-grid').append(card);
@@ -173,8 +196,8 @@ const dialog = $('pack-dialog');
 let current = null;
 function openPack(p) {
   current = p;
-  $('pd-photo').src = cover(p, '-wide');
-  $('pd-meta').textContent = `${p.category} · ${p.publisher === 'Cognova' ? 'Published by Cognova' : p.publisher + ' · Reviewed by Cognova'}`;
+  $('pd-cover').innerHTML = packCover(p, '-wide');
+  $('pd-meta').textContent = `${p.courseCode ? p.courseCode + ' · ' : ''}${p.category} · ${p.publisher === 'Cognova' ? 'Published by Cognova' : p.publisher + ' · Reviewed by Cognova'}`;
   $('pd-title').textContent = p.title;
   $('pd-desc').textContent = p.description;
   $('pd-facts').innerHTML = `<div><dt>Price</dt><dd>${money(p.price)}</dd></div><div><dt>Conventional study time</dt><dd>≈ ${hours(p.hours)}</dd></div>
@@ -370,7 +393,7 @@ function refreshPackOptions() {
   const value=$('booking-pack').value;
   $('booking-pack').replaceChildren();
   const ordered=catalog.filter(p=>!learned[p.id]).sort((a,b)=>Number(saved.has(b.id))-Number(saved.has(a.id)));
-  ordered.forEach(p=>{const o=new Option(p.title+(saved.has(p.id)?' · In cart':''),p.id); $('booking-pack').append(o);});
+  ordered.forEach(p=>{const o=new Option((p.courseCode ? p.courseCode+' · ' : '')+p.title+(saved.has(p.id)?' · In cart':''),p.id); $('booking-pack').append(o);});
   if(ordered.some(p=>p.id===value)) $('booking-pack').value=value;
 }
 

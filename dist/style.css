@@ -439,12 +439,29 @@ body.on-account .header-cta{display:none}
 .pack:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0000000d}
 .pack:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .pack-art{height:120px;position:relative;background:var(--sand)}
-.pack-art img,.pd-art img{display:block;width:100%;height:100%;object-fit:cover}
+.skill-cover{position:relative;display:grid;place-items:center;width:100%;height:100%;background:var(--field-color)}
+.skill-cover[data-field="Music & Sound"]{--field-color:#d9c9f2}
+.skill-cover[data-field="Food & Beverage"]{--field-color:#f4bd82}
+.skill-cover[data-field="Dance & Performance"]{--field-color:#ddaddb}
+.skill-cover[data-field="Sports"]{--field-color:#a7d5a1}
+.skill-cover[data-field="Languages"]{--field-color:#b5e0ec}
+.skill-cover[data-field="Technology"]{--field-color:#afc6eb}
+.skill-cover[data-field="Design & Arts"]{--field-color:#f0c2cf}
+.skill-cover[data-field="Science & Research"]{--field-color:#b7dfcd}
+.skill-cover[data-field="Business & Enterprise"]{--field-color:#edcd9e}
+.skill-cover[data-field="Craft & Making"]{--field-color:#e7b59e}
+.skill-cover[data-field="Foundation Catalog"]{--field-color:#d6dfa9}
+.cover-photo img{width:100%;height:100%;min-height:0;object-fit:cover}
+.cover-photo::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--field-color)}
+.cover-nyu{background:#57068c;color:white}
+.cover-nyu img{width:min(55%,205px);height:auto;max-height:48%;object-fit:contain}
+.cover-code{position:absolute;left:16px;bottom:9px;font-size:11px;letter-spacing:.04em}
 .mini-art{object-fit:cover}
 .pack-badge{position:absolute;top:12px;left:12px;background:#ffffffe6;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:500;color:var(--text)}
 .pack-badge.learned{background:var(--ink);color:#fff}
 .pack-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.pack-body small{font-size:12px;color:var(--muted)}
+.pack-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--muted)}
+.pack-meta span:last-child{text-align:right}
 .pack-body b{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:4px 0 6px}
 .pack-body p{font-size:13px;color:var(--muted);flex:1}
 .pack-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px}
