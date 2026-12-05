@@ -1,9 +1,9 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const catalog = window.COGNOVA_CATALOG;
+const catalog = window.COGNOVA_CATALOG.filter(p => !p.retired);
 $('catalog-total').textContent = catalog.length;
-const pack = id => catalog.find(p => p.id === id);
+const pack = id => window.COGNOVA_CATALOG.find(p => p.id === id);
 const dateFormat = (value, opts = {day:'numeric', month:'long', year:'numeric'}) => new Date(value + 'T12:00:00Z').toLocaleDateString('en-GB', {...opts, timeZone:'UTC'});
 const logoSvg = '<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><use href="#cognova-mark"/></svg>';
 const store = {
@@ -36,7 +36,7 @@ catalog.forEach((p, i) => {
   const info = categoryInfo[p.category];
   const n = Number(p.id.split('-')[1]);
   Object.assign(p, {
-    hours: hourOverrides[p.id] || info.hours + (n % 3) * 100,
+    hours: p.hours === undefined ? (hourOverrides[p.id] || info.hours + (n % 3) * 100) : p.hours,
     nights: info.nights, tasks: info.tasks + (n % 3) * 2,
     physical: p.physical ?? physical.has(p.id),
     publisher: p.publisher ?? (n % 5 === 0 && p.category !== 'Foundation Catalog' ? partners[i % partners.length] : 'Cognova')
@@ -113,7 +113,7 @@ steps.forEach(([name, time, note], i) => {
 const cartKey = 'cognova-selected-packs';
 function readCart() {
   const ids = store.get(cartKey, []);
-  return new Set(Array.isArray(ids) ? ids.filter(id => pack(id) && !learned[id] && id !== inProgress) : []);
+  return new Set(Array.isArray(ids) ? ids.filter(id => catalog.some(p => p.id === id) && !learned[id] && id !== inProgress) : []);
 }
 let saved = readCart();
 function renderCart() {
@@ -183,7 +183,7 @@ function renderPacks() {
     const st = status(p);
     card.innerHTML = `<div class="pack-art">${packCover(p)}${st ? `<span class="pack-badge ${st[1]}">${st[0]}</span>` : ''}</div>
       <div class="pack-body"><small class="pack-meta"><span>${p.category}</span> <span>By ${p.publisher}</span></small><b>${p.title}</b><p>${p.description}</p>
-      <div class="pack-foot"><span>Saves ≈ ${hours(p.hours)}</span><strong>${money(p.price)}</strong></div></div>`;
+      <div class="pack-foot"><span>${p.hours == null ? 'One studio day' : 'Saves ≈ ' + hours(p.hours)}</span><strong>${money(p.price)}</strong></div></div>`;
     card.addEventListener('click', () => openPack(p));
     $('pack-grid').append(card);
   });
@@ -200,7 +200,7 @@ function openPack(p) {
   $('pd-meta').textContent = `${p.courseCode ? p.courseCode + ' · ' : ''}${p.category} · ${p.publisher === 'Cognova' ? 'Published by Cognova' : p.publisher + ' · Reviewed by Cognova'}`;
   $('pd-title').textContent = p.title;
   $('pd-desc').textContent = p.description;
-  $('pd-facts').innerHTML = `<div><dt>Price</dt><dd>${money(p.price)}</dd></div><div><dt>Conventional study time</dt><dd>≈ ${hours(p.hours)}</dd></div>
+  $('pd-facts').innerHTML = `<div><dt>Price</dt><dd>${money(p.price)}</dd></div>${p.hours == null ? '' : `<div><dt>Conventional study time</dt><dd>≈ ${hours(p.hours)}</dd></div>`}
     <div><dt>Studio time</dt><dd>One day, scan to write</dd></div><div><dt>Consolidation</dt><dd>${p.nights} nights of normal sleep</dd></div>
     <div><dt>Certified test</dt><dd>${p.tasks} benchmark tasks</dd></div><div><dt>Requires</dt><dd>A new scan</dd></div>`;
   let note = '';

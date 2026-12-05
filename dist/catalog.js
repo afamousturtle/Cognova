@@ -868,7 +868,8 @@ window.COGNOVA_CATALOG = [
     "description": "Order for a table, ask what just came out of the steamer and settle the bill.",
     "publisher": "Lumen Lingua",
     "artwork": null,
-    "price": 890
+    "price": 890,
+    "retired": true
   },
   {
     "id": "pack-103",
@@ -877,7 +878,8 @@ window.COGNOVA_CATALOG = [
     "description": "Check in, arrange dinner and ask your host about the baths.",
     "publisher": "Canal Language House",
     "artwork": null,
-    "price": 890
+    "price": 890,
+    "retired": true
   },
   {
     "id": "pack-104",
@@ -886,7 +888,8 @@ window.COGNOVA_CATALOG = [
     "description": "Ask about an object's history, spot a repair and negotiate a price.",
     "publisher": "Marais Conversation Studio",
     "artwork": null,
-    "price": 890
+    "price": 890,
+    "retired": true
   },
   {
     "id": "pack-105",
@@ -895,7 +898,8 @@ window.COGNOVA_CATALOG = [
     "description": "Take an order in Singapore Sign Language and confirm a customer's changes.",
     "publisher": "Straits Sign Studio",
     "artwork": null,
-    "price": 890
+    "price": 890,
+    "retired": true
   },
   {
     "id": "pack-106",
@@ -1084,7 +1088,8 @@ window.COGNOVA_CATALOG = [
     "description": "Read the deductions on a payslip and turn take-home pay into a weekly budget.",
     "publisher": "Pocket Ledger School",
     "artwork": null,
-    "price": 590
+    "price": 590,
+    "retired": true
   },
   {
     "id": "pack-127",
@@ -1093,7 +1098,8 @@ window.COGNOVA_CATALOG = [
     "description": "Choose a route, find the right platform and recover from a missed transfer.",
     "publisher": "Wayfinder Workshop",
     "artwork": null,
-    "price": 590
+    "price": 590,
+    "retired": true
   },
   {
     "id": "pack-128",
@@ -1102,7 +1108,8 @@ window.COGNOVA_CATALOG = [
     "description": "Scan old prints, label the people in them and make a backup you can restore.",
     "publisher": "Neighbourhood Digital Studio",
     "artwork": null,
-    "price": 690
+    "price": 690,
+    "retired": true
   },
   {
     "id": "pack-129",
@@ -1111,7 +1118,8 @@ window.COGNOVA_CATALOG = [
     "description": "Measure a doorway, sketch a room to scale and check whether a sofa will fit.",
     "publisher": "Everyday Measure Lab",
     "artwork": null,
-    "price": 690
+    "price": 690,
+    "retired": true
   },
   {
     "id": "pack-130",
@@ -2192,5 +2200,45 @@ window.COGNOVA_CATALOG = [
     "physical": true,
     "artwork": null,
     "price": 1850
+  },
+  {
+    "id": "pack-238",
+    "category": "Languages",
+    "title": "Cantonese Screen Dubbing",
+    "description": "Record both sides of a Hong Kong comedy scene. Match the actors’ timing and land the punchline in Cantonese.",
+    "publisher": "Lumen Lingua",
+    "artwork": null,
+    "price": 1650,
+    "hours": null
+  },
+  {
+    "id": "pack-239",
+    "category": "Languages",
+    "title": "Reading Manga in Japanese",
+    "description": "Read a chapter in the original Japanese. Follow who is speaking, catch a shift in tone and decode the sound effects between panels.",
+    "publisher": "Canal Language House",
+    "artwork": null,
+    "price": 1550,
+    "hours": null
+  },
+  {
+    "id": "pack-240",
+    "category": "Languages",
+    "title": "Interviewing in French",
+    "description": "Record a short profile of a French-speaking artist. Pick up on an unexpected answer, ask a follow-up and draw out a story worth airing.",
+    "publisher": "Marais Conversation Studio",
+    "artwork": null,
+    "price": 1650,
+    "hours": null
+  },
+  {
+    "id": "pack-241",
+    "category": "Languages",
+    "title": "Visual Storytelling in Singapore Sign Language",
+    "description": "Tell a two-character story in Singapore Sign Language. Set the scene in signing space and switch points of view so the audience can follow both characters.",
+    "publisher": "Straits Sign Studio",
+    "artwork": null,
+    "price": 1550,
+    "hours": null
   }
 ];

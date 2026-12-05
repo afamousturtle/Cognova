@@ -105,7 +105,6 @@
     const state = button.dataset.mirrorState;
     selectButton(button.parentElement, button);
     mirror.dataset.state = state;
-    mirror.querySelector('.mirror-photo svg').toggleAttribute('hidden', state !== 'available');
     mirror.querySelectorAll('[data-mirror-only]').forEach(element => {
       element.toggleAttribute('hidden', element.dataset.mirrorOnly !== state);
     });
