@@ -32,6 +32,17 @@ header a:hover{color:var(--glow)}
 .button.light:hover{background:var(--glow)}
 .button.ghost{color:#fff;padding-left:8px}
 .button.ghost:hover{color:var(--glow)}
+.film-jump{display:inline-flex;align-items:center;gap:.6em;margin-top:20px;color:#fff;font-size:15px;font-weight:500}
+.film-jump::before{content:"";border-top:.32em solid transparent;border-bottom:.32em solid transparent;border-left:.5em solid currentColor}
+.film-jump:hover{color:var(--glow)}
+
+/* Product film */
+.film{padding:clamp(56px,8vw,112px) 7%;background:var(--sand)}
+.film-inner{max-width:1140px;margin:auto}
+.film-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:clamp(16px,2.2vw,30px)}
+.film-heading h2{max-width:none;font-size:clamp(30px,4vw,58px)}
+.film-heading span{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(12px,1.5vw,22px);background:var(--ink)}
 
 
 /* Statement */
